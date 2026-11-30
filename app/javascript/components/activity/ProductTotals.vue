@@ -3,7 +3,7 @@
     <user-input class="mb-3" v-model="user" :include-pin="true" :include-cash="true"></user-input>
 
     <div class="pb-3" v-if="isLoading">
-      <div class="spinner-border text-primary d-block m-auto" style="width: 2.5rem; height: 2.5rem;" role="status">
+      <div class="spinner-border spinner-border-lg text-primary d-block m-auto" role="status">
         <span class="visually-hidden">Laden...</span>
       </div>
     </div>

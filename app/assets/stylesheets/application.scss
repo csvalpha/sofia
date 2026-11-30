@@ -15,6 +15,12 @@ body {
   min-height: 100vh;
 }
 
+// Slightly larger spinner used while Vue components load data
+.spinner-border-lg {
+  --bs-spinner-width: 2.5rem;
+  --bs-spinner-height: 2.5rem;
+}
+
 // Only underline links on hover
 a {
   text-decoration: none;
