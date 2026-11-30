@@ -1,6 +1,6 @@
 <template lang="html">
   <div class="pb-3 pt-2" v-if="isLoading">
-    <div class="spinner-border text-primary d-block m-auto" style="width: 2.5rem; height: 2.5rem;" role="status">
+    <div class="spinner-border spinner-border-lg text-primary d-block m-auto" role="status">
       <span class="visually-hidden">Laden...</span>
     </div>
   </div>

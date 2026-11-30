@@ -1,16 +1,6 @@
 import globals from "globals";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
-import { FlatCompat } from "@eslint/eslintrc";
 import eslintjs from "@eslint/js";
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
-const compat = new FlatCompat({
-  baseDirectory: __dirname,
-  recommendedConfig: eslintjs.configs.recommended,
-});
+import pluginVue from "eslint-plugin-vue";
 
 export default [
   {
@@ -23,10 +13,10 @@ export default [
       "log/",
     ],
   },
-  ...compat.extends(
-    "plugin:vue/essential",
-    "eslint:recommended"
-  ),
+  // The app still runs on Vue 2, so use the Vue 2 ruleset of eslint-plugin-vue.
+  // In eslint-plugin-vue 10 the unprefixed configs target Vue 3.
+  ...pluginVue.configs["flat/vue2-essential"],
+  eslintjs.configs.recommended,
   {
     files: ["**/*.{js,mjs,vue}"],
     languageOptions: {

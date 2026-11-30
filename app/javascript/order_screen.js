@@ -173,7 +173,7 @@ document.addEventListener('turbo:load', () => {
         confirmOrder(openWithSumup = false) {
           this.isSubmitting = true;
 
-          let order = {};
+          let order;
           const order_rows_attributes = this.orderRows.map((row) => {
             if (row.amount) {
               return {
