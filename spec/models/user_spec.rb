@@ -18,6 +18,42 @@ RSpec.describe User do
       it { expect(user).not_to be_valid }
     end
 
+    context 'when email is already taken by another manual or sofia_account user' do
+      before { create(:user, :manual, email: 'duplicate@example.com') }
+
+      subject(:user) { build(:user, :sofia_account, email: 'DUPLICATE@example.com') }
+
+      it { expect(user).not_to be_valid }
+    end
+
+    context 'when email is already taken but only by an amber user' do
+      before { create(:user, :from_amber, email: 'duplicate@example.com') }
+
+      subject(:user) { build(:user, :manual, email: 'duplicate@example.com') }
+
+      it { expect(user).to be_valid }
+    end
+
+    context 'when email is already taken by an amber user with the same email' do
+      before { create(:user, :from_amber, email: 'duplicate@example.com') }
+
+      subject(:user) { build(:user, :from_amber, email: 'duplicate@example.com') }
+
+      it { expect(user).to be_valid }
+    end
+
+    context 'when with a birthday in the past' do
+      subject(:user) { build_stubbed(:user, birthday: 20.years.ago.to_date) }
+
+      it { expect(user).to be_valid }
+    end
+
+    context 'when with a birthday in the future' do
+      subject(:user) { build_stubbed(:user, birthday: 1.day.from_now.to_date) }
+
+      it { expect(user).not_to be_valid }
+    end
+
     context 'when deactivating with credit' do
       subject(:user) { create(:user, deactivated: true) }
 
@@ -313,7 +349,7 @@ RSpec.describe User do
     let(:user) { create(:user) }
 
     let(:product_price) { build(:product_price, price: 2.00) }
-    let(:price_list) { build(:price_list, product_price: [product_price]) }
+    let(:price_list) { build(:price_list, product_prices: [product_price]) }
     let(:activity) { build(:activity, price_list:) }
 
     let(:default_order) { { products: [product_price.product], activity:, user: } }
@@ -398,7 +434,7 @@ RSpec.describe User do
 
     context 'when with data' do
       let(:product_price) { build(:product_price, price: 2.18) }
-      let(:price_list) { build(:price_list, product_price: [product_price]) }
+      let(:price_list) { build(:price_list, product_prices: [product_price]) }
       let(:activity) { build(:activity, price_list:) }
 
       context 'without orders' do

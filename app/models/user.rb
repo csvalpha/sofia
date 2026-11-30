@@ -4,6 +4,8 @@ class User < ApplicationRecord # rubocop:disable Metrics/ClassLength
   has_many :order_rows, through: :orders, dependent: :destroy
   has_many :credit_mutations, dependent: :destroy
   has_many :activities, dependent: :destroy, foreign_key: 'created_by_id', inverse_of: :created_by
+  has_many :payments, dependent: :destroy
+  has_many :invoices, dependent: :destroy
 
   has_many :roles_users, class_name: 'RolesUsers', dependent: :destroy
   has_many :roles, through: :roles_users
@@ -11,8 +13,13 @@ class User < ApplicationRecord # rubocop:disable Metrics/ClassLength
   validates :name, presence: true
   validates :uid, uniqueness: true, allow_blank: true
   validate :no_deactivation_when_nonzero_credit
+  validate :birthday_not_in_future
   validates :email, format: { with: Devise.email_regexp }, allow_blank: true
   validates :email, presence: true, if: ->(user) { !user.deactivated && user.sofia_account.present? }
+  validates :email, uniqueness: {
+    case_sensitive: false,
+    conditions: -> { where(deleted_at: nil).where.not(email: nil).where('provider IS DISTINCT FROM ?', 'amber_oauth2') }
+  }, if: ->(user) { user.email.present? && user.deleted_at.nil? && user.provider != 'amber_oauth2' }
 
   scope :in_amber, -> { where(provider: 'amber_oauth2') }
   scope :sofia_account, -> { where(provider: 'sofia_account') }
@@ -115,7 +122,7 @@ class User < ApplicationRecord # rubocop:disable Metrics/ClassLength
   end
 
   # TODO: Spec this method
-  # :nocov:
+  # simplecov:disable
   def self.from_omniauth(auth) # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
     user = where(provider: auth.provider, uid: auth.uid).first_or_create do |u|
       u.name = auth[:info][:name]
@@ -137,7 +144,7 @@ class User < ApplicationRecord # rubocop:disable Metrics/ClassLength
     sofia_account.user
   end
 
-  # :nocov:
+  # simplecov:enable
 
   def self.full_name_from_attributes(first_name, last_name_prefix, last_name, nickname)
     full_name = first_name
@@ -170,5 +177,11 @@ class User < ApplicationRecord # rubocop:disable Metrics/ClassLength
     return unless deactivated && credit != 0
 
     errors.add(:deactivated, 'cannot deactivate when credit is non zero')
+  end
+
+  def birthday_not_in_future
+    return unless birthday && birthday > Time.zone.today
+
+    errors.add(:birthday, 'mag niet in de toekomst liggen')
   end
 end

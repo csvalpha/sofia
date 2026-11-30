@@ -78,7 +78,7 @@ describe SofiaAccountsController do
         expect(SofiaAccount.count).to eq 0
         expect(user.sofia_account).to be_nil
         expect(user.dup.attributes).to eq old_user.attributes
-        expect(flash[:error]).to match(/u heeft al een e-mailadres/)
+        expect(flash[:error]).to include('u heeft al een e-mailadres')
       end
     end
 
@@ -96,7 +96,7 @@ describe SofiaAccountsController do
         expect(SofiaAccount.count).to eq 0
         expect(user.sofia_account).to be_nil
         expect(user.dup.attributes).to eq old_user.attributes
-        expect(flash[:error]).to match(/e-mailadres moet opgegeven zijn/)
+        expect(flash[:error]).to include('e-mailadres moet opgegeven zijn')
       end
     end
 
@@ -115,7 +115,7 @@ describe SofiaAccountsController do
         expect(SofiaAccount.count).to eq 0
         expect(user.sofia_account).to be_nil
         expect(user.dup.attributes).to eq old_user.attributes
-        expect(flash[:error]).to match(/e-mailadres is ongeldig/)
+        expect(flash[:error]).to include('e-mailadres is ongeldig')
       end
     end
 
@@ -133,7 +133,7 @@ describe SofiaAccountsController do
         expect(SofiaAccount.count).to eq 0
         expect(user.sofia_account).to be_nil
         expect(user.dup.attributes).to eq old_user.attributes
-        expect(flash[:error]).to match(/Activatie-token is niet aanwezig/)
+        expect(flash[:error]).to include('Activatie-token is niet aanwezig')
       end
     end
 
@@ -151,7 +151,7 @@ describe SofiaAccountsController do
         expect(SofiaAccount.count).to eq 0
         expect(user.sofia_account).to be_nil
         expect(user.dup.attributes).to eq old_user.attributes
-        expect(flash[:error]).to match(/Gebruikers-id is niet aanwezig/)
+        expect(flash[:error]).to include('Gebruikers-id is niet aanwezig')
       end
     end
 
@@ -169,7 +169,7 @@ describe SofiaAccountsController do
         expect(SofiaAccount.count).to eq 0
         expect(user.sofia_account).to be_nil
         expect(user.dup.attributes).to eq old_user.attributes
-        expect(flash[:error]).to match(/de activatielink is verlopen of ongeldig/)
+        expect(flash[:error]).to include('de activatielink is verlopen of ongeldig')
       end
     end
 
@@ -187,7 +187,7 @@ describe SofiaAccountsController do
         expect(SofiaAccount.count).to eq 0
         expect(user.sofia_account).to be_nil
         expect(user.dup.attributes).to eq old_user.attributes
-        expect(flash[:error]).to match(/de activatielink is verlopen of ongeldig/)
+        expect(flash[:error]).to include('de activatielink is verlopen of ongeldig')
       end
     end
 
@@ -204,7 +204,7 @@ describe SofiaAccountsController do
       it 'creates no new sofia_account and does not update user' do
         expect(SofiaAccount.count).to eq 1 # this 1 is for the one that already existed
         expect(user.dup.attributes).to eq old_user.attributes
-        expect(flash[:error]).to match(/uw account is al geactiveerd/)
+        expect(flash[:error]).to include('uw account is al geactiveerd')
       end
     end
 
@@ -222,7 +222,7 @@ describe SofiaAccountsController do
         expect(SofiaAccount.count).to eq 0
         expect(user.sofia_account).to be_nil
         expect(user.dup.attributes).to eq old_user.attributes
-        expect(flash[:error]).to match(/gebruikersnaam moet opgegeven zijn/)
+        expect(flash[:error]).to include('gebruikersnaam moet opgegeven zijn')
       end
     end
 
@@ -240,7 +240,7 @@ describe SofiaAccountsController do
         expect(SofiaAccount.count).to eq 0
         expect(user.sofia_account).to be_nil
         expect(user.dup.attributes).to eq old_user.attributes
-        expect(flash[:error]).to match(/wachtwoord moet opgegeven zijn/)
+        expect(flash[:error]).to include('wachtwoord moet opgegeven zijn')
       end
     end
 
@@ -258,7 +258,7 @@ describe SofiaAccountsController do
         expect(SofiaAccount.count).to eq 0
         expect(user.sofia_account).to be_nil
         expect(user.dup.attributes).to eq old_user.attributes
-        expect(flash[:error]).to match(/wachtwoord bevestiging komt niet overeen met wachtwoord/)
+        expect(flash[:error]).to include('wachtwoord bevestiging komt niet overeen met wachtwoord')
       end
     end
 
@@ -276,7 +276,7 @@ describe SofiaAccountsController do
         expect(SofiaAccount.count).to eq 0
         expect(user.sofia_account).to be_nil
         expect(user.dup.attributes).to eq old_user.attributes
-        expect(flash[:error]).to match(/wachtwoord bevestiging komt niet overeen met wachtwoord/)
+        expect(flash[:error]).to include('wachtwoord bevestiging komt niet overeen met wachtwoord')
       end
     end
 
@@ -295,7 +295,7 @@ describe SofiaAccountsController do
         expect(SofiaAccount.count).to eq 0
         expect(user.sofia_account).to be_nil
         expect(user.dup.attributes).to eq old_user.attributes
-        expect(flash[:error]).to match(/wachtwoord is te kort/)
+        expect(flash[:error]).to include('wachtwoord is te kort')
       end
     end
 
@@ -313,7 +313,7 @@ describe SofiaAccountsController do
         expect(SofiaAccount.count).to eq 0
         expect(user.sofia_account).to be_nil
         expect(user.dup.attributes).to eq old_user.attributes
-        expect(flash[:error]).to match(/uw account bestaat niet/)
+        expect(flash[:error]).to include('uw account bestaat niet')
       end
     end
 
@@ -331,7 +331,7 @@ describe SofiaAccountsController do
         expect(SofiaAccount.count).to eq 0
         expect(user.sofia_account).to be_nil
         expect(user.dup.attributes).to eq old_user.attributes
-        expect(flash[:error]).to match(/uw account is gedeactiveerd/)
+        expect(flash[:error]).to include('uw account is gedeactiveerd')
       end
     end
   end

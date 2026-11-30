@@ -4,6 +4,9 @@ gem 'active_model_otp', '~> 2.3', '>= 2.3.4'
 gem 'bcrypt', '~> 3.1.22'
 gem 'bootsnap', '~> 1.26.0'
 gem 'browser', '~> 6.2.0'
+# Rails 7.2 passes a positional options hash to ConnectionPool.new (RedisCacheStore); connection_pool 3 is keyword-only.
+# Drop this pin once Rails calls ConnectionPool.new(**pool_options).
+gem 'connection_pool', '< 3'
 gem 'cssbundling-rails', '~> 1.4', '>= 1.4.3'
 gem 'dartsass-rails', '~> 0.5.1'
 gem 'devise', '~>5.0.4'
@@ -11,22 +14,21 @@ gem 'devise-i18n', '~>1.16.0'
 gem 'factory_bot_rails', '~> 6.5.1'
 gem 'faker', '~> 3.8.0'
 gem 'grover', '~> 1.2.10'
-gem 'http', '~> 5.3.1'
+gem 'http', '~> 6.0.4'
 gem 'jbuilder', '~> 2.15.1'
-gem 'jquery-rails', '~> 4.6.1'
 gem 'jsbundling-rails', '~> 1.3', '>= 1.3.1'
 gem 'kaminari', '~> 1.2.2'
 gem 'mollie-api-ruby', '~> 4.19.0'
 gem 'net-imap', '~> 0.6.7'
 gem 'net-pop',  '~> 0.1.2'
 gem 'net-smtp', '~> 0.5.1'
-gem 'omniauth', '~> 2.1.4'
+gem 'omniauth', '~> 2.2.0'
 gem 'omniauth-identity', '~> 3.2', '>= 3.2.1'
 gem 'omniauth-oauth2', '~> 1.9.0'
 gem 'paper_trail', '~> 17.0.0'
 gem 'paranoia', '~> 3.1.0'
 gem 'pg', '~> 1.6.3'
-gem 'puma', '~> 7.2.1'
+gem 'puma', '~> 8.1.3'
 gem 'pundit', '~> 2.5.2'
 gem 'rack-attack', '~> 6.8.0'
 gem 'rails', '~> 7.2.3', '>= 7.2.3.2'
@@ -37,7 +39,7 @@ gem 'rqrcode', '~> 3.2'
 gem 'sentry-rails', '~> 6.7'
 gem 'sentry-ruby', '~> 6.7'
 gem 'sentry-sidekiq', '~> 6.7'
-gem 'sidekiq', '~> 8.1.7'
+gem 'sidekiq', '~> 8.0.10'
 gem 'sidekiq-scheduler', '~> 6.0.2'
 gem 'simple_form', '~> 5.4.1'
 gem 'sprockets-rails', '~> 3.5', '>= 3.5.2'
@@ -51,7 +53,7 @@ group :development, :test do
   gem 'brakeman', '~> 8.0.6', require: false
   gem 'bullet', '~> 8.2'
   gem 'colorize', '~> 1.1.0'
-  gem 'database_consistency', '~> 2.1.3'
+  gem 'database_consistency', '~> 3.0.12'
   gem 'dotenv-rails', '~> 3.2.0'
   gem 'guard-livereload', '~> 2.5.2'
   gem 'guard-rspec', '~> 4.7.3', require: false
@@ -80,7 +82,7 @@ group :test do
   gem 'rubocop-rails', '~> 2.37', require: false
   gem 'rubocop-rspec', '~> 3.10', '>= 3.10.2', require: false
   gem 'rubocop-rspec_rails', '~> 2.32', require: false
-  gem 'simplecov', '~> 0.22.0', require: false
+  gem 'simplecov', '~> 1.3.2', require: false
   gem 'simplecov-lcov', '~> 0.9.0', require: false
   gem 'terminal-notifier-guard', '~> 1.7.0'
   gem 'timecop', '~> 0.9.11'

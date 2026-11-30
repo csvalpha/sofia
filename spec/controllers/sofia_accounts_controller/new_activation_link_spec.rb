@@ -62,7 +62,7 @@ describe SofiaAccountsController do
 
       it 'shows error message and does not send email' do
         expect { request }.not_to have_enqueued_mail(UserMailer, :new_activation_link_email)
-        expect(assigns(:message)).to match(/gebruikers-id is niet aanwezig/)
+        expect(assigns(:message)).to include('gebruikers-id is niet aanwezig')
         user.reload
         expect(user.dup.attributes).to eq old_user.attributes
       end
