@@ -15,6 +15,10 @@ document.addEventListener('turbo:load', () => {
         open: false,
         allSuggestions: priceLists
       },
+      watch: {
+        query: 'validateSelection',
+        selectedSuggestion: 'validateSelection'
+      },
       computed: {
         dropdownOpened () {
           return this.open === true;
@@ -35,6 +39,15 @@ document.addEventListener('turbo:load', () => {
 
         openSuggestions: function() {
           this.open = true;
+        },
+
+        // Typed text only counts when it matches a price list picked from the suggestions
+        validateSelection: function() {
+          const input = this.$refs.priceListInput;
+          if (!input) return;
+
+          const valid = this.query === '' || (this.selectedSuggestion.id && this.selectedSuggestion.name === this.query);
+          input.setCustomValidity(valid ? '' : 'Selecteer een prijslijst uit de lijst');
         },
       }
     });

@@ -6,6 +6,9 @@ import 'bootstrap';
 import WebFont from 'webfontloader';
 
 import './occupancy/counter';
+import { setupFormValidation } from './forms/validation';
+
+setupFormValidation();
 
 WebFont.load({
   google: {

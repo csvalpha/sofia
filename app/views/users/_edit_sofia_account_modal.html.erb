@@ -13,7 +13,7 @@
               <h5 class="mb-0 py-1">Gegevens <i class="fas fa-caret-down float-end me-1"></i></h5>
             </div>
             <div class="collapse card-body" id="user-data-collapse">
-              <%= simple_form_for @user, wrapper: :horizontal_form, url: update_with_sofia_account_user_path, method: :patch do |f| %>
+              <%= simple_form_for @user, wrapper: :horizontal_form, url: update_with_sofia_account_user_path, method: :patch, html: { class: 'needs-validation' } do |f| %>
                 <%= f.simple_fields_for :sofia_account do |i| %>
                   <%= i.input :username, required: true %>
                 <% end %>
@@ -41,9 +41,9 @@
               <h5 class="mb-0 py-1">Wachtwoord <i class="fas fa-caret-down float-end me-1"></i></h5>
             </div>
             <div class="collapse card-body" id="password-collapse">
-              <%= simple_form_for @sofia_account, wrapper: :horizontal_form, url: update_password_sofia_account_path(@sofia_account.id), method: :patch do |f| %>
-                <%= f.input :old_password %>
-                <%= f.input :password %>
+              <%= simple_form_for @sofia_account, wrapper: :horizontal_form, url: update_password_sofia_account_path(@sofia_account.id), method: :patch, html: { class: 'needs-validation' } do |f| %>
+                <%= f.input :old_password, required: true %>
+                <%= f.input :password, required: true %>
                 <%= f.input :password_confirmation, required: false %>
                 <%= f.button :submit, 'Opslaan', :data => {:disable_with => 'Bezig...'}, class: 'btn btn-primary float-end', method: :patch %>
               <% end %>
@@ -77,7 +77,7 @@
                   </div>
                 </div>
               <% else %>
-                <%= simple_form_for @sofia_account, wrapper: :horizontal_form, url: enable_otp_sofia_account_path(@sofia_account.id), method: :patch do |f| %>
+                <%= simple_form_for @sofia_account, wrapper: :horizontal_form, url: enable_otp_sofia_account_path(@sofia_account.id), method: :patch, html: { class: 'needs-validation' } do |f| %>
                   <p>
                     Scan de QR-code hieronder met een authenticatorapp. Er zijn
                     authenticatorapps beschikbaar voor alle mobiele platforms. Hier volgen
@@ -121,7 +121,7 @@
                   <%= render inline: @svg_qr_code %>
                   
                   <div class="mt-3">
-                    <%= f.input :verification_code, as: :string, input_html: { name: 'verification_code', value: "" } %>
+                    <%= f.input :verification_code, as: :string, required: true, input_html: { name: 'verification_code', value: "" } %>
                   </div>
 
                   <%= f.button :submit, '2FA Activeren', :data => {:disable_with => 'Bezig...'}, class: 'btn btn-primary float-end', method: :patch %>

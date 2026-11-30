@@ -29,6 +29,10 @@ document.addEventListener('turbo:load', () => {
         open: false,
         allSuggestions: activities
       },
+      watch: {
+        query: 'validateSelection',
+        selectedSuggestion: 'validateSelection'
+      },
       computed: {
         dropdownOpened() {
           return this.open === true;
@@ -48,6 +52,15 @@ document.addEventListener('turbo:load', () => {
 
         openSuggestions: function () {
           this.open = true;
+        },
+
+        // Typed text only counts when it matches an activity picked from the suggestions
+        validateSelection: function () {
+          const input = this.$refs.activityInput;
+          if (!input) return;
+
+          const valid = this.query === '' || (this.selectedSuggestion.id && this.selectedSuggestion.title === this.query);
+          input.setCustomValidity(valid ? '' : 'Selecteer een activiteit uit de lijst');
         },
         formatDate(time) {
           return moment(time).format('DD-MM-YY HH:mm');
