@@ -62,7 +62,7 @@ describe SofiaAccountsController do
 
       it 'shows error message and does not send email' do
         expect(user.dup.attributes).to eq old_user.attributes
-        expect(flash[:error]).to match(/gebruikersnaam is niet aanwezig/)
+        expect(flash[:error]).to include('gebruikersnaam is niet aanwezig')
         expect(enqueued_jobs.size).to eq(0)
       end
     end

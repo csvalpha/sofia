@@ -22,7 +22,7 @@ class OrderPolicy < ApplicationPolicy
   end
 
   def permitted_attributes_for_create
-    permitted_attributes + [order_rows_attributes: %i[id product_id product_count]]
+    permitted_attributes + [{ order_rows_attributes: %i[id product_id product_count] }]
   end
 
   def permitted_attributes_for_update

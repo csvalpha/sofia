@@ -5,9 +5,7 @@ require 'spec_helper'
 ENV['RAILS_ENV'] ||= 'test'
 require File.expand_path('../config/environment', __dir__)
 # Prevent database truncation if the environment is production
-# rubocop:disable Rails/Exit
 abort('The Rails environment is running in production mode!') unless Rails.env.local?
-# rubocop:enable Rails/Exit
 require 'rspec/rails'
 # Add additional requires below this line. Rails is not loaded until this point!
 

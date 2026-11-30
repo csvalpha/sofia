@@ -98,7 +98,7 @@ describe SofiaAccountsController do
 
       it 'does not update sofia_account' do
         expect(sofia_account.dup.attributes).to eq old_sofia_account.attributes
-        expect(flash[:error]).to match(/het oude wachtwoord is fout of niet opgegeven/)
+        expect(flash[:error]).to include('het oude wachtwoord is fout of niet opgegeven')
       end
     end
 
@@ -115,7 +115,7 @@ describe SofiaAccountsController do
 
       it 'does not update sofia_account' do
         expect(sofia_account.dup.attributes).to eq old_sofia_account.attributes
-        expect(flash[:error]).to match(/het oude wachtwoord is fout of niet opgegeven/)
+        expect(flash[:error]).to include('het oude wachtwoord is fout of niet opgegeven')
       end
     end
 
@@ -132,7 +132,7 @@ describe SofiaAccountsController do
 
       it 'does not update sofia_account' do
         expect(sofia_account.dup.attributes).to eq old_sofia_account.attributes
-        expect(flash[:error]).to match(/wachtwoord moet opgegeven zijn/)
+        expect(flash[:error]).to include('wachtwoord moet opgegeven zijn')
       end
     end
 
@@ -150,7 +150,7 @@ describe SofiaAccountsController do
 
       it 'does not update sofia_account' do
         expect(sofia_account.dup.attributes).to eq old_sofia_account.attributes
-        expect(flash[:error]).to match(/wachtwoord is te kort/)
+        expect(flash[:error]).to include('wachtwoord is te kort')
       end
     end
 
@@ -167,7 +167,7 @@ describe SofiaAccountsController do
 
       it 'does not update sofia_account' do
         expect(sofia_account.dup.attributes).to eq old_sofia_account.attributes
-        expect(flash[:error]).to match(/wachtwoord bevestiging komt niet overeen met wachtwoord/)
+        expect(flash[:error]).to include('wachtwoord bevestiging komt niet overeen met wachtwoord')
       end
     end
 
@@ -184,7 +184,7 @@ describe SofiaAccountsController do
 
       it 'does not update sofia_account' do
         expect(sofia_account.dup.attributes).to eq old_sofia_account.attributes
-        expect(flash[:error]).to match(/wachtwoord bevestiging komt niet overeen met wachtwoord/)
+        expect(flash[:error]).to include('wachtwoord bevestiging komt niet overeen met wachtwoord')
       end
     end
   end

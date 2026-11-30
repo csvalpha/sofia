@@ -79,7 +79,7 @@ describe SofiaAccountsController do
       it 'does not update sofia_account' do
         expect(response).to have_http_status :found
         expect(sofia_account.otp_enabled).to be false
-        expect(flash[:error]).to match(/de verificatie token is niet aanwezig/)
+        expect(flash[:error]).to include('de verificatie token is niet aanwezig')
       end
     end
 
@@ -94,7 +94,7 @@ describe SofiaAccountsController do
       it 'does not update sofia_account' do
         expect(response).to have_http_status :found
         expect(sofia_account.otp_enabled).to be false
-        expect(flash[:error]).to match(/de verificatie token is ongeldig/)
+        expect(flash[:error]).to include('de verificatie token is ongeldig')
       end
     end
   end

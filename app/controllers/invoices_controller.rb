@@ -97,7 +97,7 @@ class InvoicesController < ApplicationController
     params.require(:invoice).permit(policy(Invoice.new).permitted_attributes)
   end
 
-  # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
+  # rubocop:disable-next Metrics/AbcSize, Metrics/MethodLength
   def render_invoice_pdf
     token_based_access = !integer_id?(params[:id])
     authorize @invoice, :download? unless token_based_access
@@ -115,5 +115,4 @@ class InvoicesController < ApplicationController
       redirect_to invoice_path(@invoice)
     end
   end
-  # rubocop:enable Metrics/AbcSize, Metrics/MethodLength
 end
