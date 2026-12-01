@@ -17,13 +17,13 @@ class UserCsvImporter
   attr_reader :users, :errors
 
   def initialize(content)
-    @content = normalize_encoding(content.to_s)
     @users = []
     @errors = []
+    @content = normalize_encoding(content.to_s)
   end
 
   def import
-    rows = parse
+    rows = errors.empty? ? parse : []
     build_users(rows) if errors.empty?
     return false if errors.any?
 
@@ -41,6 +41,9 @@ class UserCsvImporter
     utf8 = content.dup.force_encoding('UTF-8')
     utf8 = content.dup.force_encoding('Windows-1252').encode('UTF-8') unless utf8.valid_encoding?
     utf8.delete_prefix(BYTE_ORDER_MARK)
+  rescue EncodingError
+    errors << 'Het bestand kon niet gelezen worden, sla het op als CSV (UTF-8)'
+    ''
   end
 
   def parse

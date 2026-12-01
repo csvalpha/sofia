@@ -73,6 +73,15 @@ describe UserCsvImporter do
       end
     end
 
+    context 'with a file that is neither UTF-8 nor Windows-1252' do
+      let(:content) { "naam;email\nRen\x81 Smit;rene@example.com\n".b }
+
+      it 'imports nobody and reports the error' do
+        expect { importer.import }.not_to change(User, :count)
+        expect(importer.errors).to eq ['Het bestand kon niet gelezen worden, sla het op als CSV (UTF-8)']
+      end
+    end
+
     context 'with one invalid row' do
       let(:content) do
         <<~CSV

@@ -46,6 +46,17 @@ describe UsersController do
         end
       end
 
+      context 'with very long invalid values' do
+        let(:csv) { "naam,email,geboortedatum\n#{(1..15).map { |i| "Gebruiker #{i},g#{i}@example.com,#{'x' * 5000}" }.join("\n")}\n" }
+
+        it 'truncates the errors so they fit in the session cookie' do
+          request
+          expect(response).to redirect_to users_path
+          expect(flash[:error].bytesize).to be < 2000
+          expect(flash[:error]).to include 'Rij 2', 'en nog 5 andere fout(en)'
+        end
+      end
+
       context 'without a file' do
         let(:request) { post :import }
 

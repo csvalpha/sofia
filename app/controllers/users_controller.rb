@@ -3,8 +3,9 @@ class UsersController < ApplicationController # rubocop:disable Metrics/ClassLen
 
   after_action :verify_authorized
 
-  # Only show the first import errors, the flash is stored in the session cookie which has a size limit
+  # Only show the first (truncated) import errors, the flash is stored in the session cookie which has a size limit
   MAX_IMPORT_ERRORS_SHOWN = 10
+  MAX_IMPORT_ERROR_BYTES = 150
 
   def index # rubocop:disable Metrics/AbcSize, Metrics/MethodLength, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity
     authorize User
@@ -176,7 +177,7 @@ class UsersController < ApplicationController # rubocop:disable Metrics/ClassLen
   end
 
   def import_errors_summary(errors)
-    shown = errors.first(MAX_IMPORT_ERRORS_SHOWN)
+    shown = errors.first(MAX_IMPORT_ERRORS_SHOWN).map { |error| error.truncate_bytes(MAX_IMPORT_ERROR_BYTES) }
     hidden = errors.size - shown.size
     shown << "en nog #{hidden} andere fout(en)" if hidden.positive?
     shown.join('; ')
