@@ -4,7 +4,6 @@ gem 'active_model_otp', '~> 2.3', '>= 2.3.4'
 gem 'bcrypt', '~> 3.1.22'
 gem 'bootsnap', '~> 1.26.0'
 gem 'browser', '~> 6.2.0'
-# csv is no longer a default gem from Ruby 3.4 onwards, used for importing users
 gem 'cssbundling-rails', '~> 1.4', '>= 1.4.3'
 gem 'csv', '~> 3.3'
 gem 'dartsass-rails', '~> 0.5.1'
