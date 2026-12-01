@@ -248,7 +248,7 @@ describe SofiaAccountsController do
       let(:old_user) { user.dup }
 
       before do
-        request_params[:sofia_account][:password_confirmation] = nil
+        request_params[:sofia_account][:password_confirmation] = ''
         old_user
         request
         user.reload

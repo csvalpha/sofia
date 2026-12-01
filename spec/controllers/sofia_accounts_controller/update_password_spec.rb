@@ -176,7 +176,7 @@ describe SofiaAccountsController do
 
       before do
         old_sofia_account
-        request_params[:sofia_account][:password_confirmation] = nil
+        request_params[:sofia_account][:password_confirmation] = ''
         sign_in user
         request
         sofia_account.reload
