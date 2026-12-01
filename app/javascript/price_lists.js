@@ -1,17 +1,16 @@
-import Vue from 'vue/dist/vue.esm';
+import { mountVue } from './helpers/mountVue';
 import * as bootstrap from 'bootstrap';
 import api from './api/axiosInstance';
 
 document.addEventListener('turbo:load', () => {
   const element = document.getElementById('pricelists-container');
-  if (element != null && !element.__vue__) {
+  if (element != null) {
     const priceLists = JSON.parse(element.dataset.priceLists);
     const products = JSON.parse(element.dataset.products);
 
     products.forEach(p => p.editing = false);
 
-    const app = new Vue({
-      el: element,
+    const app = mountVue(element, {
       data: () => {
         return { priceLists: priceLists, products: products, showArchived: false, errors: [], currentlyEditingPriceList: null };
       },
@@ -73,7 +72,7 @@ document.addEventListener('turbo:load', () => {
               const newProduct = response.data;
               newProduct.editing = false;
 
-              this.$set(this.products, this.products.indexOf(product), newProduct);
+              this.products[this.products.indexOf(product)] = newProduct;
             }).catch((error) => {
               this.errors = error.response?.data?.errors || ['An error occurred'];
             });
@@ -94,37 +93,37 @@ document.addEventListener('turbo:load', () => {
 
         sanitizeProductInput: function (product) {
           const sanitizedProduct = product;
-          this.$delete(sanitizedProduct, 'editing');
-          this.$delete(sanitizedProduct, '_beforeEditingCache');
-          this.$delete(sanitizedProduct, 't_category');
+          delete sanitizedProduct.editing;
+          delete sanitizedProduct._beforeEditingCache;
+          delete sanitizedProduct.t_category;
 
           if (sanitizedProduct.id) {
-            this.$delete(sanitizedProduct.product_prices, 'product_id');
-            this.$delete(sanitizedProduct.product_prices, 'price_list_id');
+            delete sanitizedProduct.product_prices.product_id;
+            delete sanitizedProduct.product_prices.price_list_id;
           } else {
-            this.$delete(sanitizedProduct, 'id');
+            delete sanitizedProduct.id;
           }
 
-          this.$set(sanitizedProduct, 'product_prices_attributes', {});
+          sanitizedProduct.product_prices_attributes = {};
 
           sanitizedProduct.product_prices.forEach((price, index) => {
             if (price && price.price && price.price > 0) {
-              this.$set(sanitizedProduct.product_prices_attributes, index, price);
+              sanitizedProduct.product_prices_attributes[index] = price;
             } else if(price.id) {
               price.price = 0;
               price._destroy = true;
-              this.$set(sanitizedProduct.product_prices_attributes, index, price);
+              sanitizedProduct.product_prices_attributes[index] = price;
             }
           });
 
-          this.$delete(sanitizedProduct, 'product_prices');
+          delete sanitizedProduct.product_prices;
           return sanitizedProduct;
         },
 
         editProduct: function(product) {
-          product._beforeEditingCache = Vue.util.extend({}, product);
+          product._beforeEditingCache = { ...product };
           product.product_prices.forEach((pp, i) => {
-            product._beforeEditingCache.product_prices[i] = Vue.util.extend({}, pp);
+            product._beforeEditingCache.product_prices[i] = { ...pp };
           });
 
           product.editing = true;
@@ -133,7 +132,7 @@ document.addEventListener('turbo:load', () => {
 
         cancelEditProduct: function(product) {
           if (product.id) {
-            this.$set(this.products, this.products.indexOf(product), product._beforeEditingCache);
+            this.products[this.products.indexOf(product)] = product._beforeEditingCache;
 
             product.editing = false;
           } else {
@@ -184,9 +183,8 @@ document.addEventListener('turbo:load', () => {
     });
 
     const editModalElement = document.getElementById('editPriceListModal');
-    if (editModalElement && !editModalElement.__vue__) {
-      new Vue({
-        el: editModalElement,
+    if (app && editModalElement) {
+      mountVue(editModalElement, {
         computed: {
           url() {
             return '/price_lists/' + app.currentlyEditingPriceList?.id;

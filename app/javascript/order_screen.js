@@ -1,4 +1,4 @@
-import Vue from 'vue/dist/vue.esm';
+import { mountVue } from './helpers/mountVue';
 import api from './api/axiosInstance';
 import * as bootstrap from 'bootstrap';
 import Sortable from 'sortablejs';
@@ -32,8 +32,7 @@ document.addEventListener('turbo:load', () => {
       }
     }, 100); // Wait for flash component init
 
-    const app = new Vue({
-      el: element,
+    const app = mountVue(element, {
       data: () => {
         return {
           users: users,
@@ -102,7 +101,7 @@ document.addEventListener('turbo:load', () => {
               const refreshedUser = response.data;
               const index = this.users.findIndex((candidate) => candidate.id === refreshedUser.id);
               if (index !== -1) {
-                this.$set(this.users, index, refreshedUser);
+                this.users[index] = refreshedUser;
               } else {
                 this.users.push(refreshedUser);
               }
@@ -149,7 +148,7 @@ document.addEventListener('turbo:load', () => {
         },
 
         dropOrderRow(index) {
-          this.$delete(this.orderRows, index);
+          this.orderRows.splice(index, 1);
         },
 
         decreaseRowAmount(orderRow) {
@@ -220,7 +219,7 @@ document.addEventListener('turbo:load', () => {
             if (user) {
               const index = this.users.findIndex((candidate) => candidate.id === user.id);
               if (index !== -1) {
-                this.$set(this.users, index, response.data.user);
+                this.users[index] = response.data.user;
               } else {
                 this.users.push(response.data.user);
               }
@@ -553,7 +552,7 @@ document.addEventListener('turbo:load', () => {
             }).then((response) => {
               const index = this.folders.findIndex(f => f.id === this.editingFolder.id);
               if (index !== -1) {
-                this.$set(this.folders, index, response.data);
+                this.folders[index] = response.data;
               }
               this.sendFlash('Map bijgewerkt', '', 'success');
               this.closeFolderModal();
@@ -753,7 +752,7 @@ document.addEventListener('turbo:load', () => {
       created: function() {
         document.addEventListener('keyup', this.escapeKeyListener);
       },
-      destroyed: function() {
+      unmounted: function() {
         document.removeEventListener('keyup', this.escapeKeyListener);
         if (this.gridSizeUpdateTimeout) {
           clearTimeout(this.gridSizeUpdateTimeout);
@@ -768,8 +767,7 @@ document.addEventListener('turbo:load', () => {
       },
     });
 
-    new Vue({
-      el: document.getElementById('credit-mutation-modal'),
+    mountVue(document.getElementById('credit-mutation-modal'), {
       data: () => {
         return {
           activityTitle: activity.title,
@@ -801,7 +799,7 @@ document.addEventListener('turbo:load', () => {
           }).then((response) => {
             const index = app.users.findIndex((candidate) => candidate.id === response.data.user.id);
             if (index !== -1) {
-              app.$set(app.users, index, response.data.user);
+              app.users[index] = response.data.user;
             } else {
               app.users.push(response.data.user);
             }
@@ -830,8 +828,7 @@ document.addEventListener('turbo:load', () => {
       }
     });
 
-    new Vue({
-      el: document.getElementById('cannot-order-modal'),
+    mountVue(document.getElementById('cannot-order-modal'), {
       methods: {
         doubleToCurrency(price) {
           return app.doubleToCurrency(price);
@@ -844,8 +841,7 @@ document.addEventListener('turbo:load', () => {
       }
     });
 
-    new Vue({
-      el: document.getElementById('sumup-error-order-modal'),
+    mountVue(document.getElementById('sumup-error-order-modal'), {
       methods: {
         deleteOrder(orderId) {
           bootstrap.Modal.getOrCreateInstance('#sumup-error-order-modal').hide();

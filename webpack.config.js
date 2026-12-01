@@ -33,6 +33,11 @@ module.exports = {
       maxChunks: 1,
     }),
     new VueLoaderPlugin(),
+    new webpack.DefinePlugin({
+      __VUE_OPTIONS_API__: JSON.stringify(true),
+      __VUE_PROD_DEVTOOLS__: JSON.stringify(false),
+      __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: JSON.stringify(false),
+    }),
     new ESLintPlugin({
       extensions: ['js', 'jsx', 'vue'], // Specify file extensions to check (including .vue for your project)
       exclude: ['node_modules'], // Directories to exclude (defaults to node_modules)
@@ -59,7 +64,7 @@ module.exports = {
       },
       {
         test: /\.css$/,
-        use: ['vue-style-loader', 'css-loader']
+        use: ['style-loader', 'css-loader']
       },
       {
         test: /\.(woff|woff2|eot|ttf|otf|svg)$/i,
@@ -70,7 +75,8 @@ module.exports = {
   resolve: {
     extensions: [".js", ".vue"],
     alias: {
-      vue$: 'vue/dist/vue.esm.js'
+      // Full build: templates are compiled in the browser from the ERB views
+      vue$: 'vue/dist/vue.esm-bundler.js'
     }
   },
 };

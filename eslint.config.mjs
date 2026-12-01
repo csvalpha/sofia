@@ -13,9 +13,7 @@ export default [
       "log/",
     ],
   },
-  // The app still runs on Vue 2, so use the Vue 2 ruleset of eslint-plugin-vue.
-  // In eslint-plugin-vue 10 the unprefixed configs target Vue 3.
-  ...pluginVue.configs["flat/vue2-essential"],
+  ...pluginVue.configs["flat/essential"],
   eslintjs.configs.recommended,
   {
     files: ["**/*.{js,mjs,vue}"],

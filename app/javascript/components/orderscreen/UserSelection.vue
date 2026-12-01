@@ -88,7 +88,7 @@
                onerror="this.src = '/images/avatar_thumb_default.png';">
         </div>
 
-        <h4 class="user-details-suggestions-user-name col-8 m-0" v-html="$options.filters.highlightedName(user.name, userQuery)" />
+        <h4 class="user-details-suggestions-user-name col-8 m-0" v-html="highlightedName(user.name, userQuery)" />
       </div>
     </div>
   </div>
@@ -131,7 +131,9 @@ export default {
     input && input.focus();
   },
 
-  filters: {
+  emits: ['updateuser', 'selectcash', 'selectpin'],
+
+  methods: {
     highlightedName(name, query) {
       if (query === '') {
         return name;
@@ -148,9 +150,7 @@ export default {
 
       return result;
     },
-  },
 
-  methods: {
     doubleToCurrency(price) {
       return `€ ${parseFloat(price).toFixed(2)}`;
     },
@@ -193,7 +193,9 @@ export default {
     },
 
     scrollToUser() {
-      this.$refs[`suggestedUser${this.highlightedUserIndex}`][0].scrollIntoView({block: 'nearest'});
+      const ref = this.$refs[`suggestedUser${this.highlightedUserIndex}`];
+      const element = Array.isArray(ref) ? ref[0] : ref;
+      element && element.scrollIntoView({block: 'nearest'});
     },
 
     selectUser(user) {
