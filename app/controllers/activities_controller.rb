@@ -24,7 +24,7 @@ class ActivitiesController < ApplicationController # rubocop:disable Metrics/Cla
 
   def show # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
     @activity = Activity.includes(:price_list,
-                                  { orders: [{ order_rows: :product }, :user, :created_by] }).find(params[:id])
+                                  { orders: [{ order_rows: :product }, :user, :created_by] }).find(params.expect(:id))
     authorize @activity
 
     @price_list = @activity.price_list
@@ -58,7 +58,7 @@ class ActivitiesController < ApplicationController # rubocop:disable Metrics/Cla
   end
 
   def update
-    @activity = Activity.find(params[:id])
+    @activity = Activity.find(params.expect(:id))
     authorize @activity
 
     if @activity.update(activity_params_for_update)
@@ -71,7 +71,7 @@ class ActivitiesController < ApplicationController # rubocop:disable Metrics/Cla
   end
 
   def destroy
-    @activity = Activity.find(params[:id])
+    @activity = Activity.find(params.expect(:id))
     authorize @activity
 
     if @activity.destroy
@@ -87,7 +87,7 @@ class ActivitiesController < ApplicationController # rubocop:disable Metrics/Cla
     authorize Activity
 
     @activity = Activity.includes([:price_list, { price_list: { product_prices: :product } }])
-                        .find(params[:id])
+                        .find(params.expect(:id))
 
     @product_prices_json = sorted_product_price(@activity).to_json(
       only: %i[id price position product_price_folder_id],
@@ -109,10 +109,10 @@ class ActivitiesController < ApplicationController # rubocop:disable Metrics/Cla
     @sumup_key = Rails.application.config.x.sumup_key
     @sumup_enabled = @sumup_key.present?
 
-    if params['sumup_error']
-      sumup_order_id = params['sumup_error'].split('-').first
-      sumup_attempt = if params['sumup_error'].include? '-'
-                        params['sumup_error'].split('-').last.to_i
+    if (sumup_error = params['sumup_error'])
+      sumup_order_id = sumup_error.split('-').first
+      sumup_attempt = if sumup_error.include? '-'
+                        sumup_error.split('-').last.to_i
                       else
                         0
                       end
@@ -146,7 +146,7 @@ class ActivitiesController < ApplicationController # rubocop:disable Metrics/Cla
   end
 
   def lock
-    activity = Activity.find(params[:id])
+    activity = Activity.find(params.expect(:id))
     authorize activity
 
     activity.locked_by = current_user
@@ -161,7 +161,7 @@ class ActivitiesController < ApplicationController # rubocop:disable Metrics/Cla
   end
 
   def create_invoices
-    activity = Activity.find(params[:id])
+    activity = Activity.find(params.expect(:id))
     authorize activity
 
     ActivityInvoiceJob.perform_later(activity)

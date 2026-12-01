@@ -39,7 +39,7 @@ class OrdersController < ApplicationController
   end
 
   def update
-    @order = Order.find(params[:id])
+    @order = Order.find(params.expect(:id))
 
     authorize @order
 
@@ -51,7 +51,7 @@ class OrdersController < ApplicationController
   end
 
   def destroy
-    @order = Order.find(params[:id])
+    @order = Order.find(params.expect(:id))
 
     authorize @order
 

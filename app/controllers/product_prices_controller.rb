@@ -57,11 +57,11 @@ class ProductPricesController < ApplicationController
   private
 
   def set_product_price
-    @product_price = ProductPrice.find(params[:id])
+    @product_price = ProductPrice.find(params.expect(:id))
   end
 
   def set_price_list
-    @price_list = PriceList.find(params[:price_list_id])
+    @price_list = PriceList.find(params.expect(:price_list_id))
   end
 
   def product_price_includes

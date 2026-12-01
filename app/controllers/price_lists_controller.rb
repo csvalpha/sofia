@@ -33,7 +33,7 @@ class PriceListsController < ApplicationController
   end
 
   def update
-    @price_list = PriceList.find(params[:id])
+    @price_list = PriceList.find(params.expect(:id))
     authorize @price_list
 
     if @price_list.update(price_list_params)
@@ -44,7 +44,7 @@ class PriceListsController < ApplicationController
   end
 
   def archive
-    @price_list = PriceList.find(params[:id])
+    @price_list = PriceList.find(params.expect(:id))
     authorize @price_list
 
     @price_list.archived_at = Time.zone.now
@@ -59,7 +59,7 @@ class PriceListsController < ApplicationController
   end
 
   def unarchive
-    @price_list = PriceList.find(params[:id])
+    @price_list = PriceList.find(params.expect(:id))
     authorize @price_list
 
     @price_list.archived_at = nil

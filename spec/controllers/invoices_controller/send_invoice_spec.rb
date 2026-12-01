@@ -1,0 +1,22 @@
+require 'rails_helper'
+
+describe InvoicesController do
+  describe 'POST send_invoice' do
+    let(:invoice) { create(:invoice) }
+
+    it 'sends the invoice mail and marks the invoice as sent' do
+      sign_in create(:user, :treasurer)
+
+      expect { post :send_invoice, params: { id: invoice.id } }.to change { ActionMailer::Base.deliveries.size }.by(1)
+      expect(invoice.reload.status).to eq 'sent'
+      expect(response).to redirect_to(invoices_path)
+    end
+
+    it 'is forbidden for a normal user' do
+      sign_in create(:user)
+      post :send_invoice, params: { id: invoice.id }
+
+      expect(response).to have_http_status(:forbidden)
+    end
+  end
+end

@@ -68,7 +68,7 @@ class InvoicesController < ApplicationController
   end
 
   def send_invoice
-    @invoice = Invoice.find(params[:id])
+    @invoice = Invoice.find(params.expect(:id))
     authorize @invoice
 
     InvoiceMailer.invoice_mail(@invoice).deliver_now
@@ -88,9 +88,9 @@ class InvoicesController < ApplicationController
   end
 
   def invoice
-    @invoice = Invoice.find(Integer(params[:id]))
+    @invoice = Invoice.find(Integer(params.expect(:id)))
   rescue ArgumentError
-    @invoice = Invoice.find_by!(token: params[:id])
+    @invoice = Invoice.find_by!(token: params.expect(:id))
   end
 
   def invoice_params

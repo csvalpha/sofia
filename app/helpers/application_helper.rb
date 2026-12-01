@@ -20,9 +20,9 @@ module ApplicationHelper
   def remove_empty(hash)
     hash.each_with_object({}) do |(k, v), squeezed_hash|
       if v.is_a?(Hash)
-        squeezed_hash[k] = remove_empty(v).reject { |_, value| value.empty? }
+        squeezed_hash[k] = remove_empty(v).reject { |_, value| value.is_a?(Hash) ? value.empty? : value.to_s.empty? }
       else
-        squeezed_hash[k] = v unless v.empty?
+        squeezed_hash[k] = v unless v.to_s.empty?
       end
     end
   end
