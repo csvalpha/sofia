@@ -1,7 +1,7 @@
 # AI Dev Guide - SOFIA
 
 ## Env
-Rails 8.1, Ruby 3.3
+Rails 8.1, Ruby 3.4
 Container: development-environment-alpha-1 (same as AMBER)
 Path in container: Check with pwd
 Port: 5000
