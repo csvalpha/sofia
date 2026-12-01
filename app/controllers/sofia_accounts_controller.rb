@@ -30,11 +30,11 @@ class SofiaAccountsController < ApplicationController # rubocop:disable Metrics/
   end
 
   def update_password # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
-    @sofia_account = SofiaAccount.find(params[:id])
+    @sofia_account = SofiaAccount.find(params.expect(:id))
     authorize @sofia_account
 
     begin
-      new_attributes = params.require(:sofia_account).permit(%i[password password_confirmation])
+      new_attributes = params.expect(sofia_account: %i[password password_confirmation])
 
       if !@sofia_account.authenticate(params.require(:sofia_account)[:old_password])
         raise 'het oude wachtwoord is fout of niet opgegeven'
@@ -54,7 +54,7 @@ class SofiaAccountsController < ApplicationController # rubocop:disable Metrics/
   end
 
   def enable_otp # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
-    @sofia_account = SofiaAccount.find(params[:id])
+    @sofia_account = SofiaAccount.find(params.expect(:id))
     authorize @sofia_account
 
     begin
@@ -79,7 +79,7 @@ class SofiaAccountsController < ApplicationController # rubocop:disable Metrics/
   end
 
   def disable_otp
-    @sofia_account = SofiaAccount.find(params[:id])
+    @sofia_account = SofiaAccount.find(params.expect(:id))
     authorize @sofia_account
 
     if @sofia_account.update(otp_enabled: false)
@@ -187,7 +187,7 @@ class SofiaAccountsController < ApplicationController # rubocop:disable Metrics/
     if params.require(:sofia_account)[:password].blank?
       # sofia_account.update(...) just does nothing instead of showing error, so we show error manually
       raise 'wachtwoord moet opgegeven zijn'
-    elsif !sofia_account.update(params.require(:sofia_account).permit(%i[password password_confirmation]))
+    elsif !sofia_account.update(params.expect(sofia_account: %i[password password_confirmation]))
       raise normalize_error_messages(sofia_account.errors.full_messages)
     end
 

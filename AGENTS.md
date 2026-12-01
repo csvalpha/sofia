@@ -22,7 +22,7 @@ Direct: Enter container, `cd ~/sofia`, then run `bundle exec <cmd>`
 
 ## RuboCop
 Config: `.rubocop.yml`
-Target: Rails 7.2, Ruby 3.3, NewCops: enable
+Target: Rails 8.1, Ruby 3.4, NewCops: enable
 LineLength: Max 140
 Disabled: HttpPositionalArguments, I18nLocaleTexts, ReversibleMigration, Documentation, FrozenStringLiteralComment, Naming/MemoizedInstanceVariableName, Naming/PredicateMethod, RSpec/SpecFilePathFormat
 Modified: RSpec/NestedGroups Max:4, RSpec/MultipleExpectations Max:5, RSpec/MultipleMemoizedHelpers disabled, Style/ClassAndModuleChildren excludes controllers/v1/**/*

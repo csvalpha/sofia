@@ -36,7 +36,7 @@ class UsersController < ApplicationController # rubocop:disable Metrics/ClassLen
   end
 
   def show # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
-    @user = User.includes(:credit_mutations, roles_users: :role).find(params[:id])
+    @user = User.includes(:credit_mutations, roles_users: :role).find(params.expect(:id))
     authorize @user
 
     @user_json = @user.to_json(only: %i[id name deactivated])
@@ -67,10 +67,10 @@ class UsersController < ApplicationController # rubocop:disable Metrics/ClassLen
   end
 
   def json
-    @user = User.find(params[:id])
+    @user = User.find(params.expect(:id))
     authorize @user
 
-    @user.current_activity = Activity.find(params[:activity_id])
+    @user.current_activity = Activity.find(params.expect(:activity_id))
 
     render json: @user.as_json(methods: User.orderscreen_json_includes)
   end
@@ -89,7 +89,7 @@ class UsersController < ApplicationController # rubocop:disable Metrics/ClassLen
   end
 
   def update
-    @user = User.find(params[:id])
+    @user = User.find(params.expect(:id))
     authorize @user
 
     if update_user
@@ -107,7 +107,7 @@ class UsersController < ApplicationController # rubocop:disable Metrics/ClassLen
     if params[:file].blank?
       flash[:error] = 'Geen bestand geselecteerd'
     else
-      import_users(params[:file].read)
+      import_users(params.expect(:file).read)
     end
 
     redirect_to users_path
@@ -145,7 +145,7 @@ class UsersController < ApplicationController # rubocop:disable Metrics/ClassLen
   end
 
   def update_with_sofia_account # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
-    @user = User.find(params[:id])
+    @user = User.find(params.expect(:id))
     authorize @user
 
     @sofia_account = @user.sofia_account
