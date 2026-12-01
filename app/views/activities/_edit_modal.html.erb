@@ -7,7 +7,7 @@
         </h5>
         <button class="btn-close" data-bs-dismiss="modal" aria-label="Close"/>
       </div>
-      <%= simple_form_for(@activity, wrapper: :horizontal_form, method: :patch) do |f| %>
+      <%= simple_form_for(@activity, wrapper: :horizontal_form, method: :patch, html: { class: 'needs-validation' }) do |f| %>
         <div class="modal-body" id="activities_modal">
           <%= f.input :title, label: 'Titel', placeholder: 'Titel', required: true %>
         </div>
