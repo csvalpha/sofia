@@ -608,7 +608,7 @@ DEPENDENCIES
   bullet (~> 8.2)
   capistrano-sidekiq (~> 3.2.0)
   colorize (~> 1.1.0)
-  connection_pool (< 3)
+  connection_pool (< 4)
   cssbundling-rails (~> 1.4, >= 1.4.3)
   csv (~> 3.3)
   dartsass-rails (~> 0.5.1)
