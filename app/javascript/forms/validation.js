@@ -8,6 +8,8 @@
 const FEEDBACK_CLASS = 'invalid-feedback';
 const CLIENT_FEEDBACK_ATTRIBUTE = 'data-client-feedback';
 
+let feedbackIdCounter = 0;
+
 function validationMessage(field) {
   const { validity } = field;
 
@@ -24,12 +26,13 @@ function validationMessage(field) {
 }
 
 // Bootstrap only shows `.invalid-feedback` when it is a sibling following the field.
-function feedbackElementFor(field) {
+function feedbackElementFor(field, create = true) {
   let sibling = field.nextElementSibling;
   while (sibling) {
     if (sibling.classList.contains(FEEDBACK_CLASS)) return sibling;
     sibling = sibling.nextElementSibling;
   }
+  if (!create) return null;
 
   const feedback = document.createElement('div');
   feedback.className = FEEDBACK_CLASS;
@@ -38,10 +41,50 @@ function feedbackElementFor(field) {
   return feedback;
 }
 
-function updateFeedback(field) {
-  if (!field.willValidate || field.validity.valid) return;
+function describedByIds(field) {
+  return (field.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean);
+}
 
-  feedbackElementFor(field).textContent = validationMessage(field);
+// Link the message to the field, so screen readers announce it with the field
+function associateFeedback(field, feedback) {
+  if (!feedback.id) {
+    feedbackIdCounter += 1;
+    feedback.id = `client-feedback-${feedbackIdCounter}`;
+  }
+
+  const ids = describedByIds(field);
+  if (!ids.includes(feedback.id)) field.setAttribute('aria-describedby', [...ids, feedback.id].join(' '));
+}
+
+function dissociateFeedback(field, feedbackId) {
+  const ids = describedByIds(field).filter(id => id !== feedbackId);
+  if (ids.length) field.setAttribute('aria-describedby', ids.join(' '));
+  else field.removeAttribute('aria-describedby');
+}
+
+function updateFeedback(field) {
+  if (!field.willValidate) return;
+
+  if (field.validity.valid) {
+    // Fields with a server-side error keep their state until the form is submitted again
+    if (!field.classList.contains('is-invalid')) field.removeAttribute('aria-invalid');
+    const feedback = feedbackElementFor(field, false);
+    if (feedback && feedback.hasAttribute(CLIENT_FEEDBACK_ATTRIBUTE)) dissociateFeedback(field, feedback.id);
+    return;
+  }
+
+  const feedback = feedbackElementFor(field);
+  feedback.textContent = validationMessage(field);
+  associateFeedback(field, feedback);
+  field.setAttribute('aria-invalid', 'true');
+}
+
+function resetFeedback(form) {
+  form.querySelectorAll('[aria-invalid]:not(.is-invalid)').forEach(field => field.removeAttribute('aria-invalid'));
+  form.querySelectorAll(`[${CLIENT_FEEDBACK_ATTRIBUTE}]`).forEach((feedback) => {
+    form.querySelectorAll('[aria-describedby]').forEach(field => dissociateFeedback(field, feedback.id));
+    feedback.remove();
+  });
 }
 
 function validatableFields(form) {
@@ -76,7 +119,7 @@ function handleInput(event) {
 function handleModalHidden(event) {
   event.target.querySelectorAll('form.needs-validation.was-validated').forEach((form) => {
     form.classList.remove('was-validated');
-    form.querySelectorAll(`[${CLIENT_FEEDBACK_ATTRIBUTE}]`).forEach(feedback => feedback.remove());
+    resetFeedback(form);
   });
 }
 

@@ -43,7 +43,7 @@
             <div class="collapse card-body" id="password-collapse">
               <%= simple_form_for @sofia_account, wrapper: :horizontal_form, url: update_password_sofia_account_path(@sofia_account.id), method: :patch, html: { class: 'needs-validation' } do |f| %>
                 <%= f.input :old_password, required: true %>
-                <%= f.input :password, required: true %>
+                <%= f.input :password, required: true, minlength: true, maxlength: true %>
                 <%= f.input :password_confirmation, required: false %>
                 <%= f.button :submit, 'Opslaan', :data => {:disable_with => 'Bezig...'}, class: 'btn btn-primary float-end', method: :patch %>
               <% end %>
