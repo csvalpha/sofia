@@ -27,7 +27,7 @@ export default {
     name: {
       type: String
     },
-    value: {
+    modelValue: {
       type: Object,
       default: () => ({})
     },
@@ -40,10 +40,11 @@ export default {
       default: false
     }
   },
+  emits: ['update:modelValue'],
   data: function() {
     return {
       query: '',
-      selectedSuggestion: this.value,
+      selectedSuggestion: this.modelValue,
       open: true,
       suggestions: [],
       // This will hold the timer ID for our custom debounce function
@@ -67,7 +68,7 @@ export default {
 
       if (this.query === '') {
         this.selectedSuggestion = {};
-        this.$emit('input', this.selectedSuggestion);
+        this.$emit('update:modelValue', this.selectedSuggestion);
         this.suggestions = [];
         return;
       }
@@ -112,7 +113,7 @@ export default {
       this.selectedSuggestion = this.suggestions[index];
       this.query = this.selectedSuggestion.name;
       this.open = false;
-      this.$emit('input', this.selectedSuggestion);
+      this.$emit('update:modelValue', this.selectedSuggestion);
     },
 
     // The enter key logic is still correct
@@ -125,7 +126,7 @@ export default {
       }
     }
   },
-  beforeDestroy() {
+  beforeUnmount() {
     clearTimeout(this.debounceTimer);
   }
 };

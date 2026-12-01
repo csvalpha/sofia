@@ -37,7 +37,7 @@ a {
   transition: .3s ease;
 }
 
-.slide-fade-enter,
+.slide-fade-enter-from,
 .slide-fade-leave-to {
   opacity: 0;
   transform: translateX(10px);

@@ -1,12 +1,11 @@
-import Vue from 'vue/dist/vue.esm';
+import { mountVue } from './helpers/mountVue';
 
 document.addEventListener('turbo:load', () => {
 
   const element = document.getElementById('payment-add');
   if (element !== null) {
     const minPaymentAmount = parseFloat(element.dataset.minPaymentAmount);
-    new Vue({
-      el: element,
+    mountVue(element, {
       data: () => {
         return {
           currentCredit: parseFloat(element.dataset.userCredit),

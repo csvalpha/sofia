@@ -1,20 +1,19 @@
-import Vue from 'vue/dist/vue.esm';
+import { mountVue } from './helpers/mountVue';
 
 document.addEventListener('turbo:load', () => {
   const element = document.getElementById('new_activity_modal');
   if (element) {
     const priceLists = JSON.parse(element.dataset.priceLists);
 
-    new Vue({
-      el: element,
-      data: {
+    mountVue(element, {
+      data: () => ({
         query: '',
         selectedSuggestion: {
           id: 0,
         },
         open: false,
         allSuggestions: priceLists
-      },
+      }),
       watch: {
         query: 'validateSelection',
         selectedSuggestion: 'validateSelection'

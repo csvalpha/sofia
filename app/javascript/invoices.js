@@ -1,34 +1,24 @@
-import Vue from 'vue/dist/vue.esm';
+import { mountVue } from './helpers/mountVue';
 
 import UserInput from './components/UserInput.vue';
 import moment from 'moment';
-
-let vueInstance = null;
-
-document.addEventListener('turbo:before-cache', () => {
-  if (vueInstance) {
-    vueInstance.$destroy();
-    vueInstance = null;
-  }
-});
 
 document.addEventListener('turbo:load', () => {
   const element = document.getElementById('new_invoice_modal');
   if (element != null) {
     const activities = JSON.parse(element.dataset.activities);
-    vueInstance = new Vue({
-      el: element,
+    mountVue(element, {
       components: {
         UserInput
       },
-      data: {
+      data: () => ({
         query: '',
         selectedSuggestion: {
           id: 0,
         },
         open: false,
         allSuggestions: activities
-      },
+      }),
       watch: {
         query: 'validateSelection',
         selectedSuggestion: 'validateSelection'

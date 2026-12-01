@@ -58,6 +58,8 @@ export default {
       default: false
     }
   },
+  emits: ['updateordertotal'],
+
   data: function () {
     return {
       orderRowErrors: {}
@@ -91,14 +93,14 @@ export default {
         this.$emit('updateordertotal', this.order, updatedOrder.order_total);
 
         orderRow.editing = false;
-        this.$set(this.orderRowErrors, orderRow.id, null);
+        this.orderRowErrors[orderRow.id] = null;
       }, (error) => {
         let errorMessage = 'Er is iets misgegaan bij het opslaan van deze rij';
         if (error.response && error.response.data['order_rows.product_count']) {
           errorMessage = `Aantal ${error.response.data['order_rows.product_count']}`;
         }
 
-        this.$set(this.orderRowErrors, orderRow.id, errorMessage);
+        this.orderRowErrors[orderRow.id] = errorMessage;
       });
     },
 
