@@ -1,3 +1,4 @@
+import { markRaw } from 'vue';
 import { mountVue } from './helpers/mountVue';
 import api from './api/axiosInstance';
 import * as bootstrap from 'bootstrap';
@@ -344,7 +345,8 @@ document.addEventListener('turbo:load', () => {
         initSortable() {
           const gridContainer = this.$refs.gridContainer;
           if (gridContainer && !this.sortableInstance) {
-            this.sortableInstance = Sortable.create(gridContainer, {
+            // markRaw: Sortable must be destroyed through the object it registered its listeners with
+            this.sortableInstance = markRaw(Sortable.create(gridContainer, {
               animation: 250,
               ghostClass: 'sortable-ghost',
               chosenClass: 'sortable-chosen',
@@ -358,7 +360,7 @@ document.addEventListener('turbo:load', () => {
               fallbackOnBody: false,
               fallbackTolerance: 0,
               onEnd: this.onGridDragEnd.bind(this)
-            });
+            }));
           }
         },
 
