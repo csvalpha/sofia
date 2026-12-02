@@ -39,6 +39,9 @@
               <th scope="col">Betaald</th>
               <th scope="col">Boeknummer</th>
             <% end %>
+            <% if policy(Invoice).send_invoice? %>
+              <th scope="col">Verwijder</th>
+            <% end %>
             <% if policy(Invoice).download? %>
               <th scope="col">Download</th>
             <% end %>
@@ -97,6 +100,14 @@
                       <%= f.text_field :booking_number, value: invoice.booking_number, class: 'form-control form-control-sm', placeholder: 'Boeknummer', aria: { label: 'Boeknummer' } %>
                       <%= f.submit 'Inboeken', class: 'btn btn-sm btn-primary' %>
                     <% end %>
+                  <% end %>
+                </td>
+              <% end %>
+              <% if policy(Invoice).send_invoice? %>
+                <td>
+                  <% if policy(invoice).destroy? %>
+                    <%= button_to 'Verwijderen', invoice_path(invoice), method: :delete, class: 'btn btn-danger',
+                                  form: { data: { turbo_confirm: "Factuur #{invoice.human_id} verwijderen?" } } %>
                   <% end %>
                 </td>
               <% end %>

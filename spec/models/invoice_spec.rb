@@ -74,5 +74,10 @@ RSpec.describe Invoice do
     end
 
     it { expect(invoice.human_id).to eq "#{Time.zone.now.year}0003" }
+
+    it 'does not reuse a number still in use after an earlier invoice is deleted' do
+      Invoice.find_by(human_id: "#{Time.zone.now.year}0001").destroy
+      expect(create(:invoice).human_id).to eq "#{Time.zone.now.year}0004"
+    end
   end
 end

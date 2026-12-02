@@ -40,6 +40,10 @@ class Invoice < ApplicationRecord
   end
 
   # Returns false when the invoice was already paid (also checked under a row lock to avoid double credit)
+  def deletable?
+    pending?
+  end
+
   def mark_as_paid!(created_by)
     with_lock do
       next false if settled?
@@ -61,8 +65,9 @@ class Invoice < ApplicationRecord
 
   def set_human_id
     year_prefix = Time.zone.now.year.to_s
-    this_year_invoices = Invoice.where('human_id LIKE ?', "#{year_prefix}%")
-    invoice_number = this_year_invoices.count + 1
+    # Based on the highest existing number (not the count), so deleting an invoice never causes duplicate numbers
+    last_human_id = Invoice.where('human_id LIKE ?', "#{year_prefix}%").maximum(:human_id)
+    invoice_number = last_human_id.to_s.delete_prefix(year_prefix).to_i + 1
 
     self.human_id = "#{year_prefix}#{invoice_number.to_s.rjust(4, '0')}"
   end

@@ -93,6 +93,15 @@ class InvoicesController < ApplicationController # rubocop:disable Metrics/Class
     redirect_to invoices_path
   end
 
+  def destroy
+    @invoice = Invoice.find(params.expect(:id))
+    authorize @invoice
+
+    @invoice.destroy!
+    flash[:success] = "Factuur #{@invoice.human_id} verwijderd"
+    redirect_to invoices_path
+  end
+
   def book # rubocop:disable Metrics/AbcSize
     @invoice = Invoice.find(params.expect(:id))
     authorize @invoice

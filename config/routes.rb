@@ -50,7 +50,7 @@ Rails.application.routes.draw do
 
   resources :products, only: %i[create update], defaults: { format: :json }
   resources :credit_mutations, only: %i[index create]
-  resources :invoices, only: %i[index show create] do
+  resources :invoices, only: %i[index show create destroy] do
     member do
       get :pay
       post :send_invoice

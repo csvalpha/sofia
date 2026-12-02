@@ -15,6 +15,10 @@ class InvoicePolicy < ApplicationPolicy
     user&.treasurer?
   end
 
+  def destroy?
+    user&.treasurer? && record.deletable?
+  end
+
   def download?
     user&.treasurer?
   end
