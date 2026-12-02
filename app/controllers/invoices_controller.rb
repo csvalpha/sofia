@@ -78,6 +78,19 @@ class InvoicesController < ApplicationController
     redirect_to invoices_path
   end
 
+  def mark_as_paid
+    @invoice = Invoice.find(params.expect(:id))
+    authorize @invoice
+
+    if @invoice.paid?
+      flash[:error] = 'Factuur is al betaald'
+    else
+      @invoice.update!(status: 'paid')
+      flash[:success] = "Factuur #{@invoice.human_id} gemarkeerd als betaald"
+    end
+    redirect_to invoices_path
+  end
+
   private
 
   def integer_id?(id)

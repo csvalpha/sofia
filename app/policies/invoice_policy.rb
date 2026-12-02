@@ -7,6 +7,10 @@ class InvoicePolicy < ApplicationPolicy
     user&.treasurer?
   end
 
+  def mark_as_paid?
+    user&.treasurer?
+  end
+
   def download?
     user&.treasurer?
   end

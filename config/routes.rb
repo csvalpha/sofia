@@ -54,6 +54,7 @@ Rails.application.routes.draw do
     member do
       get :pay
       post :send_invoice
+      post :mark_as_paid
     end
   end
   resources :zatladder, only: %i[index]

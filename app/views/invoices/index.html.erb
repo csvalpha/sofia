@@ -35,6 +35,9 @@
             <% if policy(Invoice).send_invoice? %>
               <th scope="col">Verstuur</th>
             <% end %>
+            <% if policy(Invoice).mark_as_paid? %>
+              <th scope="col">Betaald</th>
+            <% end %>
             <% if policy(Invoice).download? %>
               <th scope="col">Download</th>
             <% end %>
@@ -77,6 +80,14 @@
                     <%= simple_form_for invoice, wrapper: :horizontal_form, url: send_invoice_invoice_path(id: invoice.id), method: :post do |f| %>
                       <%= f.button :submit, 'Factuur versturen', class: 'btn btn-primary' %>
                     <% end %>
+                  <% end %>
+                </td>
+              <% end %>
+              <% if policy(Invoice).mark_as_paid? %>
+                <td>
+                  <% unless invoice.paid? %>
+                    <%= button_to 'Markeer als betaald', mark_as_paid_invoice_path(invoice), method: :post, class: 'btn btn-secondary',
+                                  form: { data: { turbo_confirm: "Factuur #{invoice.human_id} als betaald markeren?" } } %>
                   <% end %>
                 </td>
               <% end %>
