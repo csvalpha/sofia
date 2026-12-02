@@ -251,7 +251,7 @@
                   <thead>
                   <tr>
                     <th scope="col">#</th>
-                    <th scope="col">Tijd</th>
+                    <th scope="col">Datum</th>
                     <th scope="col">Gebruiker</th>
                     <th scope="col">Bedrag</th>
                   </tr>
@@ -260,7 +260,7 @@
                   <% @credit_mutations.each do |mutation| %>
                     <tr>
                       <th scope="row"><%= mutation.id %></th>
-                      <td><%= l mutation.created_at, format: :time_only %></td>
+                      <td><%= l mutation.created_at, format: :with_year %></td>
                       <td>
                         <% if policy(User).show? %>
                         <%= link_to mutation.user.name, mutation.user %>
@@ -283,7 +283,7 @@
               <table class="table table-striped">
                 <% if @orders.empty? %>
                   <tr>
-                    <td class="text-center" colspan="6">
+                    <td class="text-center" colspan="4">
                       <p class="my-1">
                         <em>
                           Er zijn nog geen bestellingen
@@ -296,7 +296,6 @@
                   <tr>
                     <th scope="col">#</th>
                     <th scope="col">Datum</th>
-                    <th scope="col">Tijd</th>
                     <th scope="col">Gebruiker</th>
                     <th scope="col">Bedrag</th>
                     <th scope="col">Producten</th>
@@ -307,8 +306,7 @@
                     <tr>
                       <th scope="row"><%= order.id %>
                       </th>
-                      <td><%= l order.created_at, format: :date_only %></td>
-                      <td><%= l order.created_at, format: :time_only %></td>
+                      <td><%= l order.created_at, format: :with_year %></td>
                       <td>
                         <% if order.user.present? %>
                           <%= link_to order.user.name, order.user %>
