@@ -4,23 +4,24 @@ describe InvoicesController do
   describe 'POST mark_as_paid' do
     let!(:invoice) { create(:invoice) }
 
-    it 'marks the invoice as paid and creates a credit mutation' do
-      treasurer = create(:user, :treasurer)
-      sign_in treasurer
+    let(:treasurer) { create(:user, :treasurer) }
 
-      expect { post :mark_as_paid, params: { id: invoice.id } }.to change(CreditMutation, :count).by(1)
-      mutation = CreditMutation.last
-      expect(mutation.user).to eq invoice.user
-      expect(mutation.amount).to eq invoice.amount
-      expect(mutation.created_by).to eq treasurer
+    before { sign_in treasurer }
+
+    it 'marks the invoice as paid' do
+      post :mark_as_paid, params: { id: invoice.id }
 
       expect(invoice.reload.status).to eq 'paid'
       expect(response).to redirect_to(invoices_path)
     end
 
+    it 'creates a credit mutation for the invoice user' do
+      expect { post :mark_as_paid, params: { id: invoice.id } }.to change(CreditMutation, :count).by(1)
+      expect(CreditMutation.last).to have_attributes(user: invoice.user, amount: invoice.amount, created_by: treasurer)
+    end
+
     it 'does not change an invoice that is already paid' do
       invoice.update!(status: 'paid')
-      sign_in create(:user, :treasurer)
 
       expect { post :mark_as_paid, params: { id: invoice.id } }.not_to change(CreditMutation, :count)
 
