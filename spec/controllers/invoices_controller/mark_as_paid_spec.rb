@@ -12,7 +12,7 @@ describe InvoicesController do
       post :mark_as_paid, params: { id: invoice.id }
 
       expect(invoice.reload.status).to eq 'paid'
-      expect(response).to redirect_to(invoices_path)
+      expect(response).to redirect_to(invoice_path(invoice))
     end
 
     it 'creates a credit mutation for the invoice user' do
@@ -26,7 +26,7 @@ describe InvoicesController do
       expect { post :mark_as_paid, params: { id: invoice.id } }.not_to change(CreditMutation, :count)
 
       expect(flash[:error]).to eq 'Factuur is al betaald'
-      expect(response).to redirect_to(invoices_path)
+      expect(response).to redirect_to(invoice_path(invoice))
     end
 
     it 'shows an error instead of crashing when the amount exceeds the credit mutation limit' do

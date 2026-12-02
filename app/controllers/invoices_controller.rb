@@ -75,7 +75,7 @@ class InvoicesController < ApplicationController # rubocop:disable Metrics/Class
     @invoice.update(status: 'sent')
 
     flash[:success] = "Factuur verzonden naar #{@invoice.user.name}"
-    redirect_to invoices_path
+    redirect_to invoice_path(@invoice)
   end
 
   def mark_as_paid # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
@@ -87,10 +87,10 @@ class InvoicesController < ApplicationController # rubocop:disable Metrics/Class
     else
       flash[:error] = 'Factuur is al betaald'
     end
-    redirect_to invoices_path
+    redirect_to invoice_path(@invoice)
   rescue ActiveRecord::RecordInvalid => e
     flash[:error] = e.record.errors.full_messages.join(', ')
-    redirect_to invoices_path
+    redirect_to invoice_path(@invoice)
   end
 
   def destroy
@@ -112,7 +112,7 @@ class InvoicesController < ApplicationController # rubocop:disable Metrics/Class
     else
       flash[:error] = @invoice.errors.full_messages.join(', ')
     end
-    redirect_to invoices_path
+    redirect_to invoice_path(@invoice)
   end
 
   private
