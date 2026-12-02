@@ -82,12 +82,14 @@ class InvoicesController < ApplicationController
     @invoice = Invoice.find(params.expect(:id))
     authorize @invoice
 
-    if @invoice.settled?
-      flash[:error] = 'Factuur is al betaald'
-    else
-      @invoice.mark_as_paid!(current_user)
+    if @invoice.mark_as_paid!(current_user)
       flash[:success] = "Factuur #{@invoice.human_id} gemarkeerd als betaald"
+    else
+      flash[:error] = 'Factuur is al betaald'
     end
+    redirect_to invoices_path
+  rescue ActiveRecord::RecordInvalid => e
+    flash[:error] = e.record.errors.full_messages.join(', ')
     redirect_to invoices_path
   end
 

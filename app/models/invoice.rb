@@ -37,8 +37,11 @@ class Invoice < ApplicationRecord
     paid? || booked?
   end
 
+  # Returns false when the invoice was already paid (also checked under a row lock to avoid double credit)
   def mark_as_paid!(created_by)
-    transaction do
+    with_lock do
+      next false if settled?
+
       CreditMutation.create!(user:, amount:, description: "Betaling factuur #{human_id}", created_by:)
       update!(status: 'paid')
     end
