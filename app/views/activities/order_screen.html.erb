@@ -70,7 +70,7 @@
   </nav>
   <div class="side-panel" :class="{ 'edit-mode-disabled': editMode }">
     <user-selection :pay-with-cash="payWithCash" :pay-with-pin="payWithPin" :selected-user="selectedUser"
-                    :users="users" :deposit-button-enabled="depositButtonEnabled" v-on:selectcash="selectCash" v-on:selectpin="selectPin" v-on:updateuser="setUser($event)">
+                    :users="users" :deposit-button-enabled="depositButtonEnabled" v-on:select-cash="selectCash" v-on:select-pin="selectPin" v-on:update-user="setUser($event)">
     </user-selection>
     <div class="orders" v-if="selectedUser || payWithCash || payWithPin">
       <h4 class="orders-header py-4">

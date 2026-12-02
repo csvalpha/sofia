@@ -58,7 +58,7 @@ export default {
       default: false
     }
   },
-  emits: ['updateordertotal'],
+  emits: ['updateOrderTotal'],
 
   data: function () {
     return {
@@ -90,7 +90,7 @@ export default {
       api.patch(`/orders/${this.order.id}`, payload).then((response) => {
         const updatedOrder = response.data;
 
-        this.$emit('updateordertotal', this.order, updatedOrder.order_total);
+        this.$emit('updateOrderTotal', this.order, updatedOrder.order_total);
 
         orderRow.editing = false;
         this.orderRowErrors[orderRow.id] = null;

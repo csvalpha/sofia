@@ -37,7 +37,7 @@
             </tr>
             <tr v-if="order.detailsShowing">
               <td colspan="4" role="cell">
-                <product-table @updateordertotal="updateOrderTotal" editable :order="order" :activity="activity" />
+                <product-table @update-order-total="updateOrderTotal" editable :order="order" :activity="activity" />
               </td>
             </tr>
           </template>

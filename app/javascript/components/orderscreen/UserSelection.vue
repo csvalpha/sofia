@@ -131,7 +131,7 @@ export default {
     input && input.focus();
   },
 
-  emits: ['updateuser', 'selectcash', 'selectpin'],
+  emits: ['updateUser', 'selectCash', 'selectPin'],
 
   methods: {
     highlightedName(name, query) {
@@ -201,7 +201,7 @@ export default {
     selectUser(user) {
       this.userQuery = '';
       this.queryChange();
-      this.$emit('updateuser', user);
+      this.$emit('updateUser', user);
     },
 
     selectHighlightedUser() {
@@ -214,13 +214,13 @@ export default {
     selectCash() {
       this.userQuery = '';
       this.queryChange();
-      this.$emit('selectcash', 'pay_with_cash');
+      this.$emit('selectCash', 'pay_with_cash');
     },
 
     selectPin() {
       this.userQuery = '';
       this.queryChange();
-      this.$emit('selectpin', 'pay_with_pin');
+      this.$emit('selectPin', 'pay_with_pin');
     }
   }
 };
