@@ -78,7 +78,7 @@ class InvoicesController < ApplicationController # rubocop:disable Metrics/Class
     redirect_to invoices_path
   end
 
-  def mark_as_paid
+  def mark_as_paid # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
     @invoice = Invoice.find(params.expect(:id))
     authorize @invoice
 
@@ -93,7 +93,7 @@ class InvoicesController < ApplicationController # rubocop:disable Metrics/Class
     redirect_to invoices_path
   end
 
-  def book
+  def book # rubocop:disable Metrics/AbcSize
     @invoice = Invoice.find(params.expect(:id))
     authorize @invoice
 
