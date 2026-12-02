@@ -283,7 +283,7 @@
               <table class="table table-striped">
                 <% if @orders.empty? %>
                   <tr>
-                    <td class="text-center" colspan="4">
+                    <td class="text-center" colspan="6">
                       <p class="my-1">
                         <em>
                           Er zijn nog geen bestellingen
@@ -295,6 +295,7 @@
                   <thead>
                   <tr>
                     <th scope="col">#</th>
+                    <th scope="col">Datum</th>
                     <th scope="col">Tijd</th>
                     <th scope="col">Gebruiker</th>
                     <th scope="col">Bedrag</th>
@@ -306,6 +307,7 @@
                     <tr>
                       <th scope="row"><%= order.id %>
                       </th>
+                      <td><%= l order.created_at, format: :date_only %></td>
                       <td><%= l order.created_at, format: :time_only %></td>
                       <td>
                         <% if order.user.present? %>
