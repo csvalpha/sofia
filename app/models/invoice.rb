@@ -1,7 +1,7 @@
 class Invoice < ApplicationRecord
   has_secure_token
 
-  enum :status, { pending: 0, sent: 1, paid: 3 }
+  enum :status, { pending: 0, sent: 1, paid: 3, booked: 4 }
 
   belongs_to :user
   belongs_to :activity
@@ -14,6 +14,7 @@ class Invoice < ApplicationRecord
   validate :activity_is_locked
 
   before_create :set_human_id
+  before_save :set_booked_status
 
   def name
     name_override || user.name
@@ -31,6 +32,11 @@ class Invoice < ApplicationRecord
     rows.sum(&:total)
   end
 
+  # Paid, either still to be booked or already booked
+  def settled?
+    paid? || booked?
+  end
+
   def mark_as_paid!(created_by)
     transaction do
       CreditMutation.create!(user:, amount:, description: "Betaling factuur #{human_id}", created_by:)
@@ -39,6 +45,10 @@ class Invoice < ApplicationRecord
   end
 
   private
+
+  def set_booked_status
+    self.status = 'booked' if booking_number.present? && paid?
+  end
 
   def set_human_id
     year_prefix = Time.zone.now.year.to_s

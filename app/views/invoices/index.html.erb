@@ -37,6 +37,7 @@
             <% end %>
             <% if policy(Invoice).mark_as_paid? %>
               <th scope="col">Betaald</th>
+              <th scope="col">Boeknummer</th>
             <% end %>
             <% if policy(Invoice).download? %>
               <th scope="col">Download</th>
@@ -85,9 +86,17 @@
               <% end %>
               <% if policy(Invoice).mark_as_paid? %>
                 <td>
-                  <% unless invoice.paid? %>
+                  <% unless invoice.settled? %>
                     <%= button_to 'Markeer als betaald', mark_as_paid_invoice_path(invoice), method: :post, class: 'btn btn-secondary',
                                   form: { data: { turbo_confirm: "Factuur #{invoice.human_id} als betaald markeren?" } } %>
+                  <% end %>
+                </td>
+                <td>
+                  <% if invoice.settled? %>
+                    <%= form_with url: book_invoice_path(invoice), scope: :invoice, method: :patch, class: 'd-flex gap-1' do |f| %>
+                      <%= f.text_field :booking_number, value: invoice.booking_number, class: 'form-control form-control-sm', placeholder: 'Boeknummer', aria: { label: 'Boeknummer' } %>
+                      <%= f.submit 'Inboeken', class: 'btn btn-sm btn-primary' %>
+                    <% end %>
                   <% end %>
                 </td>
               <% end %>

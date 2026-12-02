@@ -54,7 +54,7 @@
             Status
           </th>
           <td class="text-end">
-            <% if @invoice.paid? %>
+            <% if @invoice.settled? %>
             Betaald
             <% else %>
             <span class="text-danger">Niet betaald</span>
@@ -65,7 +65,7 @@
         </tbody>
       </table>
 
-      <% if !@invoice.paid? && Rails.application.config.x.mollie_api_key.present? %>
+      <% if !@invoice.settled? && Rails.application.config.x.mollie_api_key.present? %>
         <%= link_to pay_invoice_url @invoice.token do %>
           <button class="col-sm-3 offset-sm-9 btn btn-primary">Betalen</button>
         <% end %>

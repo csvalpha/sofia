@@ -11,6 +11,10 @@ class InvoicePolicy < ApplicationPolicy
     user&.treasurer?
   end
 
+  def book?
+    user&.treasurer?
+  end
+
   def download?
     user&.treasurer?
   end

@@ -50,7 +50,7 @@ class InvoicesController < ApplicationController
 
     authorize @invoice, :pay? unless token_based_access
 
-    if @invoice.paid?
+    if @invoice.settled?
       redirect_to invoice_path params[:id]
       return
     end
@@ -82,11 +82,28 @@ class InvoicesController < ApplicationController
     @invoice = Invoice.find(params.expect(:id))
     authorize @invoice
 
-    if @invoice.paid?
+    if @invoice.settled?
       flash[:error] = 'Factuur is al betaald'
     else
       @invoice.mark_as_paid!(current_user)
       flash[:success] = "Factuur #{@invoice.human_id} gemarkeerd als betaald"
+    end
+    redirect_to invoices_path
+  end
+
+  def book
+    @invoice = Invoice.find(params.expect(:id))
+    authorize @invoice
+
+    booking_number = params.expect(invoice: [:booking_number])[:booking_number].to_s.strip
+    if !@invoice.settled?
+      flash[:error] = 'Factuur is nog niet betaald'
+    elsif booking_number.blank?
+      flash[:error] = 'Vul een boeknummer in'
+    elsif @invoice.update(booking_number:)
+      flash[:success] = "Factuur #{@invoice.human_id} ingeboekt onder boeknummer #{booking_number}"
+    else
+      flash[:error] = @invoice.errors.full_messages.join(', ')
     end
     redirect_to invoices_path
   end
