@@ -12,9 +12,11 @@ class Invoice < ApplicationRecord
   validates :token, uniqueness: true
 
   validate :activity_is_locked
+  validates :booking_number, presence: { message: 'moet ingevuld zijn' }, on: :booking
+  validate :settled_before_booking, on: :booking
 
-  before_create :set_human_id
   before_save :set_booked_status
+  before_create :set_human_id
 
   def name
     name_override || user.name
@@ -48,6 +50,10 @@ class Invoice < ApplicationRecord
   end
 
   private
+
+  def settled_before_booking
+    errors.add(:base, 'Factuur is nog niet betaald') unless settled?
+  end
 
   def set_booked_status
     self.status = 'booked' if booking_number.present? && paid?

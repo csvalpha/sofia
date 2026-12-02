@@ -1,4 +1,4 @@
-class InvoicesController < ApplicationController
+class InvoicesController < ApplicationController # rubocop:disable Metrics/ClassLength
   include ApplicationHelper
 
   before_action :authenticate_user!, except: %w[show pay]
@@ -97,13 +97,9 @@ class InvoicesController < ApplicationController
     @invoice = Invoice.find(params.expect(:id))
     authorize @invoice
 
-    booking_number = params.expect(invoice: [:booking_number])[:booking_number].to_s.strip
-    if !@invoice.settled?
-      flash[:error] = 'Factuur is nog niet betaald'
-    elsif booking_number.blank?
-      flash[:error] = 'Vul een boeknummer in'
-    elsif @invoice.update(booking_number:)
-      flash[:success] = "Factuur #{@invoice.human_id} ingeboekt onder boeknummer #{booking_number}"
+    @invoice.booking_number = params.expect(invoice: [:booking_number])[:booking_number].to_s.strip
+    if @invoice.save(context: :booking)
+      flash[:success] = "Factuur #{@invoice.human_id} ingeboekt onder boeknummer #{@invoice.booking_number}"
     else
       flash[:error] = @invoice.errors.full_messages.join(', ')
     end
