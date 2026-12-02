@@ -9,8 +9,10 @@
       </div><%= simple_form_for @activity, wrapper: :horizontal_form, html: { class: 'needs-validation' } do |f| %>
         <div class="modal-body" id="activities_modal">
           <%= f.input :title, label: 'Titel', placeholder: 'Titel', required: true %>
-          <%= f.input :start_time, as: :string, label: 'Begintijd', required: true, order: %i[hour minute day month year] %>
-          <%= f.input :end_time, as: :string, label: 'Eindtijd', required: true, order: %i[hour minute day month year] %>
+          <%= f.input :start_time, as: :string, label: 'Begintijd', required: true,
+                    input_html: { type: 'datetime-local', step: 300, value: f.object.start_time&.strftime('%Y-%m-%dT%H:%M') } %>
+          <%= f.input :end_time, as: :string, label: 'Eindtijd', required: true,
+                    input_html: { type: 'datetime-local', step: 300, value: f.object.end_time&.strftime('%Y-%m-%dT%H:%M') } %>
 
           <div class="mb-3 row">
             <label class="col-sm-3 col-form-label" for="activity_price_list">

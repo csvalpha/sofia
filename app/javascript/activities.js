@@ -5,6 +5,24 @@ document.addEventListener('turbo:load', () => {
   if (element) {
     const priceLists = JSON.parse(element.dataset.priceLists);
 
+    // Keep the activity's duration when the start time is changed
+    const startInput = element.querySelector('#activity_start_time');
+    const endInput = element.querySelector('#activity_end_time');
+    if (startInput && endInput) {
+      let previousStart = startInput.value;
+      startInput.addEventListener('change', () => {
+        const oldStart = new Date(previousStart);
+        const newStart = new Date(startInput.value);
+        const oldEnd = new Date(endInput.value);
+        previousStart = startInput.value;
+        if ([oldStart, newStart, oldEnd].some(d => isNaN(d))) return;
+
+        const newEnd = new Date(oldEnd.getTime() + (newStart - oldStart));
+        const pad = n => String(n).padStart(2, '0');
+        endInput.value = `${newEnd.getFullYear()}-${pad(newEnd.getMonth() + 1)}-${pad(newEnd.getDate())}T${pad(newEnd.getHours())}:${pad(newEnd.getMinutes())}`;
+      });
+    }
+
     mountVue(element, {
       data: () => ({
         query: '',
