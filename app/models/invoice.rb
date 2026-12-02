@@ -31,6 +31,13 @@ class Invoice < ApplicationRecord
     rows.sum(&:total)
   end
 
+  def mark_as_paid!(created_by)
+    transaction do
+      CreditMutation.create!(user:, amount:, description: "Betaling factuur #{human_id}", created_by:)
+      update!(status: 'paid')
+    end
+  end
+
   private
 
   def set_human_id

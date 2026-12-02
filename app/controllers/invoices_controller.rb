@@ -85,7 +85,7 @@ class InvoicesController < ApplicationController
     if @invoice.paid?
       flash[:error] = 'Factuur is al betaald'
     else
-      @invoice.update!(status: 'paid')
+      @invoice.mark_as_paid!(current_user)
       flash[:success] = "Factuur #{@invoice.human_id} gemarkeerd als betaald"
     end
     redirect_to invoices_path
