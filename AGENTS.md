@@ -1,7 +1,7 @@
 # AI Dev Guide - SOFIA
 
 ## Env
-Rails 7.2.3, Ruby 3.3
+Rails 8.1, Ruby 3.4
 Container: development-environment-alpha-1 (same as AMBER)
 Path in container: Check with pwd
 Port: 5000
@@ -22,7 +22,7 @@ Direct: Enter container, `cd ~/sofia`, then run `bundle exec <cmd>`
 
 ## RuboCop
 Config: `.rubocop.yml`
-Target: Rails 7.2, Ruby 3.3, NewCops: enable
+Target: Rails 8.1, Ruby 3.4, NewCops: enable
 LineLength: Max 140
 Disabled: HttpPositionalArguments, I18nLocaleTexts, ReversibleMigration, Documentation, FrozenStringLiteralComment, Naming/MemoizedInstanceVariableName, Naming/PredicateMethod, RSpec/SpecFilePathFormat
 Modified: RSpec/NestedGroups Max:4, RSpec/MultipleExpectations Max:5, RSpec/MultipleMemoizedHelpers disabled, Style/ClassAndModuleChildren excludes controllers/v1/**/*
@@ -36,6 +36,13 @@ Policies: `app/policies/*.rb` (Pundit)
 Views: ERB templates
 Tests: `spec/controllers/*_spec.rb`, `spec/models/*_spec.rb`
 Factories: `spec/factories/*.rb` use FactoryBot + Faker
+
+## Frontend (Vue 3)
+Vue 3 (Options API) bundled by webpack + vue-loader 17; entry points are the top-level `app/javascript/*.js` files
+Templates mostly live in the ERB views (in-DOM templates compiled in the browser), components in `app/javascript/components/*.vue`
+Mount with `mountVue(element, options)` from `app/javascript/helpers/mountVue.js` inside a `turbo:load` listener, never `createApp` directly: it unmounts before Turbo caches the page and restores the template
+Components declare `emits`; custom `v-model` uses `modelValue` / `update:modelValue`
+Lint: `yarn lint` (eslint-plugin-vue `flat/essential`), `yarn lint:styles`
 
 ## Controller Pattern
 ```ruby

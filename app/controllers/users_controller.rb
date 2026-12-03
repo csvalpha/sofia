@@ -3,6 +3,10 @@ class UsersController < ApplicationController # rubocop:disable Metrics/ClassLen
 
   after_action :verify_authorized
 
+  # Only show the first (truncated) import errors, the flash is stored in the session cookie which has a size limit
+  MAX_IMPORT_ERRORS_SHOWN = 10
+  MAX_IMPORT_ERROR_BYTES = 150
+
   def index # rubocop:disable Metrics/AbcSize, Metrics/MethodLength, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity
     authorize User
 
@@ -32,7 +36,7 @@ class UsersController < ApplicationController # rubocop:disable Metrics/ClassLen
   end
 
   def show # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
-    @user = User.includes(:credit_mutations, roles_users: :role).find(params[:id])
+    @user = User.includes(:credit_mutations, roles_users: :role).find(params.expect(:id))
     authorize @user
 
     @user_json = @user.to_json(only: %i[id name deactivated])
@@ -63,10 +67,10 @@ class UsersController < ApplicationController # rubocop:disable Metrics/ClassLen
   end
 
   def json
-    @user = User.find(params[:id])
+    @user = User.find(params.expect(:id))
     authorize @user
 
-    @user.current_activity = Activity.find(params[:activity_id])
+    @user.current_activity = Activity.find(params.expect(:activity_id))
 
     render json: @user.as_json(methods: User.orderscreen_json_includes)
   end
@@ -85,7 +89,7 @@ class UsersController < ApplicationController # rubocop:disable Metrics/ClassLen
   end
 
   def update
-    @user = User.find(params[:id])
+    @user = User.find(params.expect(:id))
     authorize @user
 
     if update_user
@@ -95,6 +99,18 @@ class UsersController < ApplicationController # rubocop:disable Metrics/ClassLen
     end
 
     redirect_to @user
+  end
+
+  def import
+    authorize User
+
+    if params[:file].blank?
+      flash[:error] = 'Geen bestand geselecteerd'
+    else
+      import_users(params.expect(:file).read)
+    end
+
+    redirect_to users_path
   end
 
   def search
@@ -129,7 +145,7 @@ class UsersController < ApplicationController # rubocop:disable Metrics/ClassLen
   end
 
   def update_with_sofia_account # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
-    @user = User.find(params[:id])
+    @user = User.find(params.expect(:id))
     authorize @user
 
     @sofia_account = @user.sofia_account
@@ -150,6 +166,22 @@ class UsersController < ApplicationController # rubocop:disable Metrics/ClassLen
   end
 
   private
+
+  def import_users(content)
+    importer = UserCsvImporter.new(content)
+    if importer.import
+      flash[:success] = "#{importer.users.size} gebruiker(s) geïmporteerd, er is een activatie-mail naar ze verstuurd"
+    else
+      flash[:error] = "Importeren mislukt, er is niemand geïmporteerd; #{import_errors_summary(importer.errors)}"
+    end
+  end
+
+  def import_errors_summary(errors)
+    shown = errors.first(MAX_IMPORT_ERRORS_SHOWN).map { |error| error.truncate_bytes(MAX_IMPORT_ERROR_BYTES) }
+    hidden = errors.size - shown.size
+    shown << "en nog #{hidden} andere fout(en)" if hidden.positive?
+    shown.join('; ')
+  end
 
   def update_user
     permitted_params = params.require(:user).permit(policy(@user).permitted_attributes_for_update)

@@ -1,21 +1,11 @@
-import Vue from 'vue/dist/vue.esm';
+import { mountVue } from './helpers/mountVue';
 
 import ProductTotals from './components/activity/ProductTotals.vue';
-
-let vueInstance = null;
-
-document.addEventListener('turbo:before-cache', () => {
-  if (vueInstance) {
-    vueInstance.$destroy();
-    vueInstance = null;
-  }
-});
 
 document.addEventListener('turbo:load', () => {
   const element = document.getElementById('activity');
   if (element) {
-    vueInstance = new Vue({
-      el: element,
+    mountVue(element, {
       components: {
         ProductTotals
       }

@@ -67,11 +67,11 @@ class ProductPriceFoldersController < ApplicationController
   private
 
   def set_price_list
-    @price_list = PriceList.find(params[:price_list_id])
+    @price_list = PriceList.find(params.expect(:price_list_id))
   end
 
   def set_folder
-    @folder = ProductPriceFolder.find(params[:id])
+    @folder = ProductPriceFolder.find(params.expect(:id))
   end
 
   def folder_params

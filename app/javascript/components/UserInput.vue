@@ -1,11 +1,12 @@
 <template lang="html">
   <div class="user-input position-relative">
     <input type="text" class="d-none" :name="name" :value="selectedSuggestion.id">
-    <input type="text" class="form-control bg-white" v-model="query" placeholder="Zoek op gebruiker"
+    <input type="text" class="form-control bg-white" v-model="query" placeholder="Zoek op gebruiker" ref="queryInput"
            @input="updateValue"
            @keydown.enter="selectFirstSuggestion"
            aria-haspopup="true" v-bind:aria-expanded="dropdownOpened"
            required="true" autocomplete="off">
+    <div class="invalid-feedback"></div>
 
     <div class="row g-0">
       <ul class="dropdown-menu" v-bind:class="{'show':dropdownOpened}">
@@ -26,7 +27,7 @@ export default {
     name: {
       type: String
     },
-    value: {
+    modelValue: {
       type: Object,
       default: () => ({})
     },
@@ -39,15 +40,20 @@ export default {
       default: false
     }
   },
+  emits: ['update:modelValue'],
   data: function() {
     return {
       query: '',
-      selectedSuggestion: this.value,
+      selectedSuggestion: this.modelValue,
       open: true,
       suggestions: [],
       // This will hold the timer ID for our custom debounce function
       debounceTimer: null,
     };
+  },
+  watch: {
+    query: 'validateSelection',
+    selectedSuggestion: 'validateSelection'
   },
   computed: {
     dropdownOpened() {
@@ -62,7 +68,7 @@ export default {
 
       if (this.query === '') {
         this.selectedSuggestion = {};
-        this.$emit('input', this.selectedSuggestion);
+        this.$emit('update:modelValue', this.selectedSuggestion);
         this.suggestions = [];
         return;
       }
@@ -93,12 +99,21 @@ export default {
       });
     },
 
+    // Typed text only counts when it matches a user picked from the suggestions
+    validateSelection() {
+      const input = this.$refs.queryInput;
+      if (!input) return;
+
+      const valid = this.query === '' || (this.selectedSuggestion && this.selectedSuggestion.name === this.query);
+      input.setCustomValidity(valid ? '' : 'Selecteer een gebruiker uit de lijst');
+    },
+
     // When a suggestion is clicked, this logic is still correct
     suggestionClicked(index) {
       this.selectedSuggestion = this.suggestions[index];
       this.query = this.selectedSuggestion.name;
       this.open = false;
-      this.$emit('input', this.selectedSuggestion);
+      this.$emit('update:modelValue', this.selectedSuggestion);
     },
 
     // The enter key logic is still correct
@@ -111,7 +126,7 @@ export default {
       }
     }
   },
-  beforeDestroy() {
+  beforeUnmount() {
     clearTimeout(this.debounceTimer);
   }
 };

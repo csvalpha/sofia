@@ -1,33 +1,27 @@
-import Vue from 'vue/dist/vue.esm';
+import { mountVue } from './helpers/mountVue';
 
 import UserInput from './components/UserInput.vue';
 import moment from 'moment';
-
-let vueInstance = null;
-
-document.addEventListener('turbo:before-cache', () => {
-  if (vueInstance) {
-    vueInstance.$destroy();
-    vueInstance = null;
-  }
-});
 
 document.addEventListener('turbo:load', () => {
   const element = document.getElementById('new_invoice_modal');
   if (element != null) {
     const activities = JSON.parse(element.dataset.activities);
-    vueInstance = new Vue({
-      el: element,
+    mountVue(element, {
       components: {
         UserInput
       },
-      data: {
+      data: () => ({
         query: '',
         selectedSuggestion: {
           id: 0,
         },
         open: false,
         allSuggestions: activities
+      }),
+      watch: {
+        query: 'validateSelection',
+        selectedSuggestion: 'validateSelection'
       },
       computed: {
         dropdownOpened() {
@@ -48,6 +42,15 @@ document.addEventListener('turbo:load', () => {
 
         openSuggestions: function () {
           this.open = true;
+        },
+
+        // Typed text only counts when it matches an activity picked from the suggestions
+        validateSelection: function () {
+          const input = this.$refs.activityInput;
+          if (!input) return;
+
+          const valid = this.query === '' || (this.selectedSuggestion.id && this.selectedSuggestion.title === this.query);
+          input.setCustomValidity(valid ? '' : 'Selecteer een activiteit uit de lijst');
         },
         formatDate(time) {
           return moment(time).format('DD-MM-YY HH:mm');

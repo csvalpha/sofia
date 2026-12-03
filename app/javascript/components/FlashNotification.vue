@@ -57,13 +57,20 @@ export default {
   data: () => ({
     notificationQueue: [],
     activeNotification: null,
-    timeoutVar: null
+    timeoutVar: null,
+    flashListener: null
   }),
 
   created() {
-    document.body.addEventListener('flash', (flash) => {
+    this.flashListener = (flash) => {
       this.flash(flash.detail.message, flash.detail.actionText, flash.detail.type);
-    });
+    };
+    document.body.addEventListener('flash', this.flashListener);
+  },
+
+  beforeUnmount() {
+    document.body.removeEventListener('flash', this.flashListener);
+    clearTimeout(this.timeoutVar);
   },
 
   methods: {

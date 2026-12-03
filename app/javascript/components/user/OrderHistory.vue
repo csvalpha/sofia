@@ -10,14 +10,14 @@
           </tr> 
         </thead>
         <tbody class="table-group-divider">
-          <template v-for="activity in activities">
-            <tr :key="activity.id">
+          <template v-for="activity in activities" :key="activity.id">
+            <tr>
               <td class="ps-4">{{ formatDate(activity.start_time) }}</td>
               <td>{{ activity.title }}</td>
               <td class="text-end">
                 <span>
                   {{ doubleToCurrency(activity.order_total) }}
-                  <i @click.stop="activity.toggleDetails()"
+                  <i @click.stop="activity.detailsShowing = !activity.detailsShowing"
                     :class="[
                       'order-history-details-expand',
                       'fa-lg',
@@ -29,7 +29,7 @@
                 </span>
               </td>
             </tr>
-            <tr v-if="activity.detailsShowing" :key="activity.id + '-details'">
+            <tr v-if="activity.detailsShowing">
               <td colspan="4" role="cell">
                 <ActivityOrderHistory :activity="activity" :user="user" />
               </td>
@@ -82,7 +82,6 @@ export default {
         let activities = response.data;
         activities.forEach(activity => {
           activity.detailsShowing = false;
-          activity.toggleDetails = (() => activity.detailsShowing = !activity.detailsShowing);
         });
         this.activities = activities;
         this.isLoading = false;

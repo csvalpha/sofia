@@ -83,6 +83,9 @@ export default {
     }
   },
 
+  // Declared so Vue 3 does not also bind these names as native listeners on the root element
+  emits: ['click', 'dragover', 'drop', 'dragstart', 'dragend', 'edit'],
+
   computed: {
     itemId() {
       return this.item.id || 'back';

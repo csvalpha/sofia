@@ -6,7 +6,7 @@
           Nieuwe prijslijst
         </h5>
         <button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"/>
-      </div><%= simple_form_for @price_list, wrapper: :horizontal_form do |f| %>
+      </div><%= simple_form_for @price_list, wrapper: :horizontal_form, html: { class: 'needs-validation' } do |f| %>
         <div class="modal-body">
           <%= f.input :name, label: 'Naam', placeholder: 'Naam', required: true %>
         </div>

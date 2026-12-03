@@ -1,14 +1,5 @@
-import Vue from 'vue/dist/vue.esm';
+import { mountVue } from './helpers/mountVue';
 import UsersTable from './components/user/UsersTable.vue';
-
-let vueInstance = null;
-
-document.addEventListener('turbo:before-cache', () => {
-  if (vueInstance) {
-    vueInstance.$destroy();
-    vueInstance = null;
-  }
-});
 
 document.addEventListener('turbo:load', () => {
   const element = document.getElementById('users-index');
@@ -19,8 +10,7 @@ document.addEventListener('turbo:load', () => {
       const amber_users = JSON.parse(element.dataset.amberUsers || '[]');
       const not_activated_users = JSON.parse(element.dataset.notActivatedUsers || '[]');
       const deactivated_users = JSON.parse(element.dataset.deactivatedUsers || '[]');
-      vueInstance = new Vue({
-        el: element,
+      mountVue(element, {
         data: () => ({
           manual_users,
           sofia_account_users,

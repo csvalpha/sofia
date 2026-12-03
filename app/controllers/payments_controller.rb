@@ -38,7 +38,7 @@ class PaymentsController < ApplicationController
   end
 
   def callback # rubocop:disable Metrics/AbcSize, Metrics/MethodLength, Metrics/PerceivedComplexity
-    payment = Payment.find(params[:id])
+    payment = Payment.find(params.expect(:id))
     unless payment
       redirect_to users_path
       return
@@ -62,7 +62,7 @@ class PaymentsController < ApplicationController
         raise e unless (tries -= 1).positive?
 
         # Refresh object from database
-        payment = Payment.find(params[:id])
+        payment = Payment.find(params.expect(:id))
         retry
       end
     end

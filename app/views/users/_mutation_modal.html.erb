@@ -8,7 +8,7 @@
         </h5>
         <button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"/>
       </div>
-      <%= simple_form_for @new_mutation, wrapper: :horizontal_form do |f| %>
+      <%= simple_form_for @new_mutation, wrapper: :horizontal_form, html: { class: 'needs-validation' } do |f| %>
         <div class="modal-body" id="mutations_modal">
           <p class="modal-text">
             <%= 'Je kan hier registreren dat iemand geld heeft ingelegd. Je kan hier ook negatieve bedragen invullen ' %>
@@ -16,7 +16,7 @@
 
           </p>
           <%= f.input :description, label: 'Beschrijving', placeholder: 'Beschrijving', required: true %>
-          <%= f.input :amount, as: :float, label: 'Bedrag', placeholder: '2.00', required: true %>
+          <%= f.input :amount, as: :float, label: 'Bedrag', placeholder: '2.00', required: true, input_html: { max: 5000 } %>
           <input class="d-none" name="credit_mutation[user_id]" value="<%= @new_mutation.user&.id %>"/>
         </div>
         <div class="modal-footer">

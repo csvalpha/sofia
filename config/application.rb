@@ -9,7 +9,7 @@ Bundler.require(*Rails.groups)
 module Sofia
   class Application < Rails::Application
     # Initialize configuration defaults for originally generated Rails version.
-    config.load_defaults 7.2
+    config.load_defaults 8.1
 
     # Please, add to the `ignore` list any other `lib` subdirectories that do
     # not contain `.rb` files, or that should not be reloaded or eager loaded.
@@ -24,6 +24,9 @@ module Sofia
     config.time_zone = 'Europe/Amsterdam'
 
     config.generators.javascript_engine = :js
+
+    # Active Storage is not used for image variants; Rails 8.1 warns at boot when image_processing is missing.
+    config.active_storage.variant_processor = :disabled
 
     config.i18n.default_locale = :nl
     config.i18n.fallbacks = [:nl]
