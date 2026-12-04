@@ -1,6 +1,11 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["github>csvalpha/.github"],
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["before 6am on the first day of the month"],
+    "commitMessageAction": "Refresh yarn.lock (incl. caniuse-lite and baseline-browser-mapping)"
+  },
   "packageRules": [
     {
       "matchManagers": ["regex"],
