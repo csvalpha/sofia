@@ -99,6 +99,8 @@ Rails.application.routes.draw do
 
   root to: 'index#index'
 
+  resource :locale, only: :update
+
   get '/403', to: 'errors#forbidden'
   get '/404', to: 'errors#not_found'
   get '/406', to: 'errors#unacceptable'
