@@ -1,12 +1,28 @@
-<div class="navbar-text small locale-switcher" aria-label="<%= t('locale_switcher.label') %>">
-  <% I18n.available_locales.each_with_index do |locale, index| %>
-    <%= '|' if index.positive? %>
-    <% if locale == I18n.locale %>
-      <strong class="text-white" aria-current="true"><%= locale.to_s.upcase %></strong>
+<%# Shows the flag of the language you can switch to; pressing it switches. %>
+<% target = I18n.locale == :nl ? :en : :nl %>
+<div class="navbar-text locale-switcher">
+  <%= button_to locale_path(locale: target), method: :patch,
+                class: 'btn btn-link p-0 border-0 align-baseline', form: { class: 'd-inline' },
+                lang: target, title: t("locale_switcher.#{target}"),
+                'aria-label': t("locale_switcher.#{target}"), data: { turbo: false } do %>
+    <% if target == :en %>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 30" width="30" height="15" role="img" aria-hidden="true">
+        <clipPath id="flag-gb-clip"><path d="M0 0v30h60V0z"/></clipPath>
+        <clipPath id="flag-gb-cross"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath>
+        <g clip-path="url(#flag-gb-clip)">
+          <path d="M0 0v30h60V0z" fill="#012169"/>
+          <path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/>
+          <path d="M0 0l60 30m0-30L0 30" clip-path="url(#flag-gb-cross)" stroke="#C8102E" stroke-width="4"/>
+          <path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/>
+          <path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/>
+        </g>
+      </svg>
     <% else %>
-      <%= button_to locale.to_s.upcase, locale_path(locale: locale), method: :patch,
-                    class: 'btn btn-link btn-sm p-0 align-baseline', form: { class: 'd-inline' },
-                    lang: locale, title: t("locale_switcher.#{locale}"), data: { turbo: false } %>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9 6" width="30" height="20" role="img" aria-hidden="true">
+        <rect width="9" height="6" fill="#21468B"/>
+        <rect width="9" height="4" fill="#FFF"/>
+        <rect width="9" height="2" fill="#AE1C28"/>
+      </svg>
     <% end %>
   <% end %>
 </div>
