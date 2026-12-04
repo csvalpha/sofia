@@ -1,4 +1,4 @@
-<% content_for :title, "Login - #{Rails.application.config.x.site_name}" %>
+<% content_for :title, t('sofia_accounts.login.title', site_name: Rails.application.config.x.site_name) %>
 
 <div class="container py-1 mt-3 d-none" id="authenticate_flash_holder">
   <div class="row">
@@ -18,28 +18,28 @@
 <%= simple_form_for :sofia_account, id: "authentication_form", authenticity_token: false, wrapper: :vertical_form do |f| %>
   <div class="card w-auto position-absolute top-50 start-50 translate-middle" id="login_card">
     <div class="card-header pt-3">
-      <h4 class="card-title">Inloggen</h4>
+      <h4 class="card-title"><%= t('sofia_accounts.login.heading') %></h4>
     </div>
     <div class="card-body px-4 py-3">
-      <%= f.input :auth_key, as: :string, label: "Gebruikersnaam of e-mailadres", input_html: {name: 'auth_key', class: 'sofia-account-input'} %>
-      <%= f.input :password, as: :password, label: "Wachtwoord", hint: 'Wachtwoord vergeten?', wrapper: :with_hint_link, input_html: {name: 'password', class: 'sofia-account-input'}, hint_html: {href: forgot_password_view_sofia_accounts_path} %>
+      <%= f.input :auth_key, as: :string, label: t('sofia_accounts.login.auth_key'), input_html: {name: 'auth_key', class: 'sofia-account-input'} %>
+      <%= f.input :password, as: :password, label: t('sofia_accounts.login.password'), hint: t('sofia_accounts.login.forgot_password'), wrapper: :with_hint_link, input_html: {name: 'password', class: 'sofia-account-input'}, hint_html: {href: forgot_password_view_sofia_accounts_path} %>
       <div class="d-grid mt-4">
-        <button class="btn btn-primary" type="submit" formaction='javascript:authenticate_login();' id="login_submit_button">Inloggen</button>
+        <button class="btn btn-primary" type="submit" formaction='javascript:authenticate_login();' id="login_submit_button"><%= t('sofia_accounts.login.heading') %></button>
       </div>
     </div>
   </div>
 
   <div class="card w-auto position-absolute top-50 start-50 translate-middle d-none" id="otp_card">
     <div class="card-header pt-3">
-      <h4 class="card-title">Authenticatiecode</h4>
+      <h4 class="card-title"><%= t('sofia_accounts.login.otp_heading') %></h4>
     </div>
     <div class="card-body px-4 py-3 ">
-      <%= f.input :verification_code, as: :string, label: "Authenticatiecode", input_html: {name: 'verification_code', value: '', class: 'sofia-account-input'} %>
+      <%= f.input :verification_code, as: :string, label: t('sofia_accounts.login.otp_heading'), input_html: {name: 'verification_code', value: '', class: 'sofia-account-input'} %>
       <p>
-        Open de authenticatie app op je telefoon en geef hier de zescijferige authenticatiecode op. Authenticatie codes kwijtgeraakt? Neem dan contact op met de ICT-commissie voor identificatie.
+        <%= t('sofia_accounts.login.otp_help') %>
       </p>
       <div class="d-grid mt-4">
-        <button class="btn btn-primary" type="submit" formaction='javascript:authenticate_otp();' id="otp_submit_button">Authenticeren</button>
+        <button class="btn btn-primary" type="submit" formaction='javascript:authenticate_otp();' id="otp_submit_button"><%= t('sofia_accounts.login.otp_submit') %></button>
       </div>
     </div>
   </div>
@@ -101,7 +101,7 @@ async function authenticate_login() {
     }
   } else {
     // we did not get json back, so that most likely means a CORS-related error or an error on the server-side
-    showAuthenticateFlashMessage("Inloggen mislukt door een error. Herlaad de pagina en probeer het nog een keer. <br/><i>Werkt het na een paar keer proberen nog steeds niet? Neem dan contact op met de ICT-commissie.</i>", { allowHtml: true });
+    showAuthenticateFlashMessage(<%= raw t('sofia_accounts.login.login_error_html').to_json %>, { allowHtml: true });
   }
 } 
 
@@ -132,7 +132,7 @@ async function authenticate_otp() {
     }
   } else {
     // Non-JSON response indicates an error
-    showAuthenticateFlashMessage("Authenticatie mislukt door een error. Herlaad de pagina en probeer het nog een keer. Werkt het na een paar keer proberen nog steeds niet? Neem dan contact op met de ICT-commissie.");
+    showAuthenticateFlashMessage(<%= raw t('sofia_accounts.login.otp_error').to_json %>);
   }
 }
 </script>

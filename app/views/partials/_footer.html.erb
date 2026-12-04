@@ -1,12 +1,12 @@
 <footer class="footer d-flex justify-content-between">
   <span class="text-danger text-uppercase fw-bold mx-2">
     <% if Rails.env.staging? %>
-      For demo and testing purposes only
+      <%= t('footer.staging') %>
     <% elsif Rails.env.development? %>
-      Development mode
+      <%= t('footer.development') %>
     <% end %>
   </span>
   <span class="text-muted mx-2">
-    <%= Time.now.year %> © ICT-commissie der C.S.V. Alpha
+    <%= Time.now.year %> © <%= t('footer.copyright') %>
   </span>
 </footer>

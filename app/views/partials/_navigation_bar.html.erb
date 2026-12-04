@@ -10,64 +10,65 @@
       <ul class="navbar-nav me-auto">
         <li class="nav-item">
           <%= nav_link root_path, class: 'nav-link' do %>
-            <i class="fas fa-home me-2"></i> Home
+            <i class="fas fa-home me-2"></i> <%= t('navigation.home') %>
           <% end %>
         </li>
         <% if policy(Activity).index? %>
           <li class="nav-item">
             <%= nav_link activities_path, class: 'nav-link' do %>
-              <i class="fas fa-calendar-days me-2"></i> Activiteiten
+              <i class="fas fa-calendar-days me-2"></i> <%= t('navigation.activities') %>
             <% end %>
           </li>
         <% end %>
         <% if current_user&.treasurer? || current_user&.renting_manager? %>
           <li class="nav-item">
             <%= nav_link users_path, class: 'nav-link' do %>
-              <i class="fas fa-users me-2"></i> Gebruikers
+              <i class="fas fa-users me-2"></i> <%= t('navigation.users') %>
             <% end %>
           </li>
           <li class="nav-item">
             <%= nav_link price_lists_path, class: 'nav-link' do %>
-              <i class="fas fa-beer-mug-empty me-2"></i> Prijslijsten
+              <i class="fas fa-beer-mug-empty me-2"></i> <%= t('navigation.price_lists') %>
             <% end %>
           </li>
         <% end %>
         <% if current_user&.treasurer? %>
           <li class="nav-item">
             <%= nav_link credit_mutations_path, class: 'nav-link' do %>
-              <i class="fas fa-money-bill me-2"></i> Inleg en saldocorrecties
+              <i class="fas fa-money-bill me-2"></i> <%= t('navigation.credit_mutations') %>
             <% end %>
           </li>
         <% end %>
         <% if policy(:zatladder).index? %>
           <li class="nav-item">
             <%= nav_link zatladder_index_path, class: 'nav-link' do %>
-              <i class="fas fa-list me-2"></i> Zatladder
+              <i class="fas fa-list me-2"></i> <%= t('navigation.zatladder') %>
             <% end %>
           </li>
         <% end %>
         <% if policy(Invoice).index? %>
           <li class="nav-item">
             <%= nav_link invoices_path, class: 'nav-link' do %>
-              <i class="fas fa-cart-shopping me-2"></i> Facturen
+              <i class="fas fa-cart-shopping me-2"></i> <%= t('navigation.invoices') %>
             <% end %>
           </li>
         <% end %>
         <% if policy(Payment).index? %>
           <li class="nav-item">
             <%= nav_link payments_path, class: 'nav-link' do %>
-              <i class="fas fa-credit-card me-2"></i> Betalingen
+              <i class="fas fa-credit-card me-2"></i> <%= t('navigation.payments') %>
             <% end %>
           </li>
         <% end %>
         <% if policy(:finance_overview).index? %>
           <li class="nav-item">
             <%= nav_link finance_overview_index_path, class: 'nav-link' do %>
-              <i class="fas fa-money-bill me-2"></i> Financien
+              <i class="fas fa-money-bill me-2"></i> <%= t('navigation.finance') %>
             <% end %>
           </li>
         <% end %>
       </ul>
+      <%= render partial: 'partials/locale_switcher' %>
       <% if current_user %>
         <div class="navbar-nav">
           <%= nav_link current_user, class: 'nav-item' do %>
@@ -77,7 +78,7 @@
           <% end %>
         </div>
         <div class="navbar-text small">
-          <%= link_to '(uitloggen)', destroy_user_session_path, class: 'ms-1', data: { turbo_method: :delete }%>
+          <%= link_to t('navigation.logout'), destroy_user_session_path, class: 'ms-1', data: { turbo_method: :delete }%>
         </div>
       <% end %>
     </div>

@@ -1,0 +1,98 @@
+en:
+  time:
+    formats:
+      default: '%d-%m %H:%M'
+      with_year: '%d-%m-%y %H:%M'
+      long: '%d %B %Y %H:%M'
+      date_long: '%e %B'
+      date_long_with_year: '%e %B %Y'
+      date_only: '%d-%b-%y'
+      time_only: '%H:%M'
+
+  locale_switcher:
+    label: 'Language'
+    nl: 'Nederlands'
+    en: 'English'
+
+  navigation:
+    home: 'Home'
+    activities: 'Activities'
+    users: 'Users'
+    price_lists: 'Price lists'
+    credit_mutations: 'Deposits and balance corrections'
+    zatladder: 'Zatladder'
+    invoices: 'Invoices'
+    payments: 'Payments'
+    finance: 'Finances'
+    logout: '(log out)'
+
+  footer:
+    staging: 'For demo and testing purposes only'
+    development: 'Development mode'
+    copyright: 'ICT committee of C.S.V. Alpha'
+
+  login_prompt:
+    title: 'Log in to continue'
+    with_association_text: 'Log in with a %{association} account.'
+    with_association_button: 'Log in with %{association}'
+    or: 'OR'
+    with_sofia_text: 'Log in with a tally system account.'
+    log_in: 'Log in'
+
+  index:
+    title: '%{site_name} – Tally system of %{association}'
+    occupancy: 'Number of people in the bar'
+    welcome: 'Welcome, %{name}'
+    your_roles: 'These are your roles in the tally system'
+    upcoming_activities: 'Upcoming activities'
+    no_activities: 'No activities are planned. Create one on the activities page.'
+    next_five: 'These are the next five activities:'
+    to_order_screen: 'Go straight to the order screen'
+    no_roles: 'You have no special roles in the tally system; you can see your balance and order history here.'
+    to_my_account: 'To my account'
+
+  sofia_accounts:
+    login:
+      title: 'Login - %{site_name}'
+      heading: 'Log in'
+      auth_key: 'Username or email address'
+      password: 'Password'
+      forgot_password: 'Forgot password?'
+      otp_heading: 'Authentication code'
+      otp_help: 'Open the authenticator app on your phone and enter the six-digit authentication code here. Lost your authentication codes? Contact the ICT committee for identification.'
+      otp_submit: 'Authenticate'
+      login_error_html: 'Logging in failed due to an error. Reload the page and try again. <br/><i>Still not working after a few attempts? Please contact the ICT committee.</i>'
+      otp_error: 'Authentication failed due to an error. Reload the page and try again. Still not working after a few attempts? Please contact the ICT committee.'
+
+  users:
+    show:
+      title: 'User %{name} - %{site_name}'
+      birthday: 'Date of birth'
+      email: 'Email'
+      created_at: 'Created on'
+      deactivated: 'Deactivated'
+      'yes': 'Yes'
+      account_source: 'Account source'
+      created_manually: 'Created manually'
+      settings: 'Settings'
+      edit_user: 'Edit user'
+      cash_deposit: 'Deposit cash'
+      balance: 'Balance:'
+      deposit_tab: 'Top up'
+      roles_tab: 'Roles and permissions'
+      negative_balance: "You're in the red!"
+      top_up:
+        both: 'To top up your balance you can transfer money yourself or pay with iDEAL.'
+        ideal: 'To top up your balance you can pay with iDEAL.'
+        transfer: 'To top up your balance you can transfer money yourself.'
+        none: 'No payment method is configured to top up your balance. Contact the treasurer.'
+        iban: 'You can do so to %{iban} in the name of %{company}'
+        reference: "stating your name and 'Inleg Zatladder'."
+        ideal_link: 'Click here to transfer money via iDEAL '
+      roles: 'Roles'
+      roles_synced: 'Roles are synchronised when the user logs in themselves'
+      permissions_depend: 'Permissions depend on the roles a user has in the tally system. '
+      roles_from_groups: 'Roles are determined by the groups a user is a member of on the linked website.'
+      roles_via_console: 'Roles can be configured via the service provider console.'
+      no_roles: '%{name} has no special roles in the tally system'
+      orders_tab: 'Orders'

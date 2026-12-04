@@ -1,0 +1,12 @@
+<div class="navbar-text small locale-switcher" aria-label="<%= t('locale_switcher.label') %>">
+  <% I18n.available_locales.each_with_index do |locale, index| %>
+    <%= '|' if index.positive? %>
+    <% if locale == I18n.locale %>
+      <strong class="text-white" aria-current="true"><%= locale.to_s.upcase %></strong>
+    <% else %>
+      <%= button_to locale.to_s.upcase, locale_path(locale: locale), method: :patch,
+                    class: 'btn btn-link btn-sm p-0 align-baseline', form: { class: 'd-inline' },
+                    lang: locale, title: t("locale_switcher.#{locale}"), data: { turbo: false } %>
+    <% end %>
+  <% end %>
+</div>

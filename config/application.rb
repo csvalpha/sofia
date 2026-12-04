@@ -28,6 +28,7 @@ module Sofia
     # Active Storage is not used for image variants; Rails 8.1 warns at boot when image_processing is missing.
     config.active_storage.variant_processor = :disabled
 
+    config.i18n.available_locales = %i[nl en]
     config.i18n.default_locale = :nl
     config.i18n.fallbacks = [:nl]
 

@@ -1,4 +1,4 @@
-<% content_for :title, "Gebruiker #{@user.name} - #{Rails.application.config.x.site_name}" %>
+<% content_for :title, t('users.show.title', name: @user.name, site_name: Rails.application.config.x.site_name) %>
 <% content_for :head do %>
   <%= javascript_include_tag "user", "data-turbo-track": "reload", defer: true %>
 <% end %>
@@ -24,7 +24,7 @@
         <% if @user.birthday %>
           <tr>
             <th scope="row">
-              Geboortedatum
+              <%= t('users.show.birthday') %>
             </th>
             <td class="text-end"><%= l @user.birthday, format: :long %>
             </td>
@@ -33,7 +33,7 @@
         <% if @user.email %>
           <tr>
             <th scope="row">
-              Email
+              <%= t('users.show.email') %>
             </th>
             <td class="text-end"><%= @user.email %>
             </td>
@@ -41,7 +41,7 @@
         <% end %>
         <tr>
           <th scope="row">
-            Aangemaakt op
+            <%= t('users.show.created_at') %>
           </th>
           <td class="text-end"><%= l @user.created_at, format: :long %>
           </td>
@@ -49,21 +49,21 @@
         <% if @user.deactivated %>
           <tr>
             <th scope="row">
-              Gedeactiveerd
+              <%= t('users.show.deactivated') %>
             </th>
-            <td class="text-end">Ja
+            <td class="text-end"><%= t('users.show.yes') %>
             </td>
           </tr>
         <% end %>
         <tr>
           <th scope="row">
-            Accountbron
+            <%= t('users.show.account_source') %>
           </th>
           <% if @user.provider == 'amber_oauth2' %>
             <td class="text-end"><%= link_to Rails.application.config.x.site_association, "#{Rails.application.config.x.amber_api_url}/users/#{@user.uid}" %>
             </td>
           <% else %>
-            <td class="text-end"><%= @user.provider || 'Handmatig aangemaakt' %>
+            <td class="text-end"><%= @user.provider || t('users.show.created_manually') %>
 
             </td>
           <% end %></tr>
@@ -72,22 +72,22 @@
       <% if @sofia_account && policy(@sofia_account).update_with_sofia_account? %>
         <button class="btn btn-sm btn-primary pull-right ms-2" data-bs-target="#edit_sofia_account_modal" data-bs-toggle="modal" role="button">
           <i class="fas fa-sliders-h me-1"></i>
-          Instellingen
+          <%= t('users.show.settings') %>
         </button>
       <% end %>
 
       <% if current_user.treasurer? %>
         <button class="btn btn-sm btn-primary pull-right ms-2" data-bs-target="#edit_user_modal" data-bs-toggle="modal" role="button">
           <i class="fas fa-pencil me-1"></i>
-          Gebruiker wijzigen
+          <%= t('users.show.edit_user') %>
         </button>
         <button class="btn btn-sm btn-secondary pull-right" data-bs-target="#new_mutation_modal" data-bs-toggle="modal" role="button">
           <i class="fas fa-plus me-1"></i>
-          Contant Inleggen
+          <%= t('users.show.cash_deposit') %>
         </button>
       <% end %>
       <h2>
-        <span class="me-1"><%= 'Saldo:' %></span>
+        <span class="me-1"><%= t('users.show.balance') %></span>
         <span class="<%= @user.credit <= 0 ? 'text-danger' : '' %>">
           <%= number_to_currency(@user.credit, unit: '€') %>
         </span>
@@ -100,12 +100,12 @@
             <li class="nav-item">
 
               <a aria-controls="creditInfo" aria-selected="true" class="nav-link active" data-bs-toggle="tab" href="#creditInfo" id="creditInfo-tab" role="tab">
-                Inleggen
+                <%= t('users.show.deposit_tab') %>
               </a></li>
             <li class="nav-item">
 
               <a aria-controls="roleInfo" aria-selected="false" class="nav-link" data-bs-toggle="tab" href="#roleInfo" id="roleInfo-tab" role="tab">
-                Rollen en rechten
+                <%= t('users.show.roles_tab') %>
               </a></li>
           </ul>
         </div>
@@ -114,25 +114,25 @@
             <div aria-labelledby="creditInfo-tab" class="tab-pane show active" id="creditInfo" role="tabpanel">
               <%= content_tag :div, class: "alert mb-1 alert-#{@user.credit <= 0 ? 'danger' : 'info'}" do %>
                 <h4 class="alert-heading">
-                  <%= @user.credit <= 0 ? 'Je staat rood!' : 'Inleggen' %>
+                  <%= @user.credit <= 0 ? t('users.show.negative_balance') : t('users.show.deposit_tab') %>
                 </h4>
                 <p class="card-text">
                   <% if Rails.application.config.x.mollie_api_key.present? && Rails.application.config.x.personal_transaction_iban.present? %>
-                    Om je saldo aan te vullen kan je zelf geld overmaken of betalen met iDEAL.
+                    <%= t('users.show.top_up.both') %>
                   <% elsif Rails.application.config.x.mollie_api_key.present? %>
-                    Om je saldo aan te vullen kan je betalen met iDEAL.
+                    <%= t('users.show.top_up.ideal') %>
                   <% elsif Rails.application.config.x.personal_transaction_iban.present? %>
-                    Om je saldo aan te vullen kan je zelf geld overmaken.
+                    <%= t('users.show.top_up.transfer') %>
                   <% else %>
-                    Er is geen betaalmethode geconfigureerd om je saldo aan te vullen. Neem contact op met de penningmeester.
+                    <%= t('users.show.top_up.none') %>
                   <% end %>
                   <% if Rails.application.config.x.personal_transaction_iban.present? %>
-                    <%= "Dat kan naar #{Rails.application.config.x.personal_transaction_iban} t.n.v. #{Rails.application.config.x.company_name}" %>
-                    <%= 'onder vermelding van je naam en \'Inleg Zatladder\'.' %>
+                    <%= t('users.show.top_up.iban', iban: Rails.application.config.x.personal_transaction_iban, company: Rails.application.config.x.company_name) %>
+                    <%= t('users.show.top_up.reference') %>
                   <% end %>
                   <% if Rails.application.config.x.mollie_api_key.present? %>
                     <%= link_to add_payments_path do %>
-                      <%= 'Klik hier om je saldo over te maken via iDEAL ' %>
+                      <%= t('users.show.top_up.ideal_link') %>
                     <% end %>
                   <% end %>
                 </p>
@@ -143,19 +143,19 @@
                 <i class="fas fa-circle-question"></i>
               </button>
               <h2 class="card-title">
-                Rollen
+                <%= t('users.show.roles') %>
               </h2>
               <div class="collapse mt-2" id="role-sync-description">
                 <p class="alert alert-light card-text">
-                  Rollen worden gesynchroniseerd als de gebruiker zelf inlogt
+                  <%= t('users.show.roles_synced') %>
                 </p>
               </div>
               <p class="card-text d-none d-md-block">
-                <%= 'Rechten zijn afhankelijk van de rollen die een gebruiker in het streepsysteem heeft. ' %>
+                <%= t('users.show.permissions_depend') %>
                 <% if Rails.application.config.x.amber_api_host.present? %>
-                  <%= 'Rollen worden bepaald aan de hand van de groepen waar een gebruiker lid van is in de gekoppelde website.' %>
+                  <%= t('users.show.roles_from_groups') %>
                 <% else %>
-                  <%= 'Rollen kunnen geconfigureerd worden via de console van de serviceprovider.' %>
+                  <%= t('users.show.roles_via_console') %>
                 <% end %>
               </p>
               <% if @user.roles_users.any? %>
@@ -165,7 +165,7 @@
                     </li>
                   <% end %></ul>
               <% else %>
-                <p><%= @user.name %> heeft geen speciale rollen binnen het streepsysteem
+                <p><%= t('users.show.no_roles', name: @user.name) %>
 
                 </p>
               <% end %></div>
@@ -182,12 +182,12 @@
         <ul class="nav nav-tabs card-header-tabs" id="userTabs" role="tablist">
           <li class="nav-item">
             <a aria-controls="orders" aria-selected="true" class="nav-link active" data-bs-toggle="tab" href="#orders" id="orders-tab" role="tab">
-              Bestellingen
+              <%= t('users.show.orders_tab') %>
             </a>
           </li>
           <li class="nav-item">
             <a aria-controls="creditMutations" aria-selected="false" class="nav-link" data-bs-toggle="tab" href="#creditMutations" id="creditMutations-tab" role="tab">
-              Inleg en saldocorrecties
+              <%= t('navigation.credit_mutations') %>
             </a></li>
         </ul>
       </div>

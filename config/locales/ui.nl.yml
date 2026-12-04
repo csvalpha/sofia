@@ -1,0 +1,88 @@
+nl:
+  locale_switcher:
+    label: 'Taal'
+    nl: 'Nederlands'
+    en: 'English'
+
+  navigation:
+    home: 'Home'
+    activities: 'Activiteiten'
+    users: 'Gebruikers'
+    price_lists: 'Prijslijsten'
+    credit_mutations: 'Inleg en saldocorrecties'
+    zatladder: 'Zatladder'
+    invoices: 'Facturen'
+    payments: 'Betalingen'
+    finance: 'Financien'
+    logout: '(uitloggen)'
+
+  footer:
+    staging: 'For demo and testing purposes only'
+    development: 'Development mode'
+    copyright: 'ICT-commissie der C.S.V. Alpha'
+
+  login_prompt:
+    title: 'Log in om door te gaan'
+    with_association_text: 'Log in met een %{association} account.'
+    with_association_button: 'Log in met %{association}'
+    or: 'OF'
+    with_sofia_text: 'Log in met een streepsysteem account.'
+    log_in: 'Log in'
+
+  index:
+    title: '%{site_name} – Streepsysteem der %{association}'
+    occupancy: 'Aantal mensen in de bar'
+    welcome: 'Welkom, %{name}'
+    your_roles: 'Dit zijn jouw rollen in het streepsysteem'
+    upcoming_activities: 'Komende activiteiten'
+    no_activities: 'Er zijn geen activiteiten gepland. Maak er een aan op de activiteitenpagina.'
+    next_five: 'Dit zijn de eerstvolgende vijf activiteiten:'
+    to_order_screen: 'Direct naar het streepscherm'
+    no_roles: 'Je hebt geen speciale rollen binnen het streepsysteem; je kan hier wel je saldo en bestelgeschiedenis zien'
+    to_my_account: 'Naar mijn account'
+
+  sofia_accounts:
+    login:
+      title: 'Login - %{site_name}'
+      heading: 'Inloggen'
+      auth_key: 'Gebruikersnaam of e-mailadres'
+      password: 'Wachtwoord'
+      forgot_password: 'Wachtwoord vergeten?'
+      otp_heading: 'Authenticatiecode'
+      otp_help: 'Open de authenticatie app op je telefoon en geef hier de zescijferige authenticatiecode op. Authenticatie codes kwijtgeraakt? Neem dan contact op met de ICT-commissie voor identificatie.'
+      otp_submit: 'Authenticeren'
+      login_error_html: 'Inloggen mislukt door een error. Herlaad de pagina en probeer het nog een keer. <br/><i>Werkt het na een paar keer proberen nog steeds niet? Neem dan contact op met de ICT-commissie.</i>'
+      otp_error: 'Authenticatie mislukt door een error. Herlaad de pagina en probeer het nog een keer. Werkt het na een paar keer proberen nog steeds niet? Neem dan contact op met de ICT-commissie.'
+
+  users:
+    show:
+      title: 'Gebruiker %{name} - %{site_name}'
+      birthday: 'Geboortedatum'
+      email: 'Email'
+      created_at: 'Aangemaakt op'
+      deactivated: 'Gedeactiveerd'
+      'yes': 'Ja'
+      account_source: 'Accountbron'
+      created_manually: 'Handmatig aangemaakt'
+      settings: 'Instellingen'
+      edit_user: 'Gebruiker wijzigen'
+      cash_deposit: 'Contant Inleggen'
+      balance: 'Saldo:'
+      deposit_tab: 'Inleggen'
+      roles_tab: 'Rollen en rechten'
+      negative_balance: 'Je staat rood!'
+      top_up:
+        both: 'Om je saldo aan te vullen kan je zelf geld overmaken of betalen met iDEAL.'
+        ideal: 'Om je saldo aan te vullen kan je betalen met iDEAL.'
+        transfer: 'Om je saldo aan te vullen kan je zelf geld overmaken.'
+        none: 'Er is geen betaalmethode geconfigureerd om je saldo aan te vullen. Neem contact op met de penningmeester.'
+        iban: 'Dat kan naar %{iban} t.n.v. %{company}'
+        reference: "onder vermelding van je naam en 'Inleg Zatladder'."
+        ideal_link: 'Klik hier om je saldo over te maken via iDEAL '
+      roles: 'Rollen'
+      roles_synced: 'Rollen worden gesynchroniseerd als de gebruiker zelf inlogt'
+      permissions_depend: 'Rechten zijn afhankelijk van de rollen die een gebruiker in het streepsysteem heeft. '
+      roles_from_groups: 'Rollen worden bepaald aan de hand van de groepen waar een gebruiker lid van is in de gekoppelde website.'
+      roles_via_console: 'Rollen kunnen geconfigureerd worden via de console van de serviceprovider.'
+      no_roles: '%{name} heeft geen speciale rollen binnen het streepsysteem'
+      orders_tab: 'Bestellingen'

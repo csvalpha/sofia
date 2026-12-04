@@ -1,5 +1,6 @@
 class ApplicationController < ActionController::Base
   include Pundit::Authorization
+  include LocaleSetting
 
   protect_from_forgery with: :exception, prepend: true
 
