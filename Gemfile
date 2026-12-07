@@ -2,42 +2,42 @@ source 'https://rubygems.org'
 
 gem 'active_model_otp', '~> 2.3', '>= 2.3.4'
 gem 'bcrypt', '~> 3.1.22'
-gem 'bootsnap', '~> 1.26.0'
+gem 'bootsnap', '~> 1.26.2'
 gem 'browser', '~> 6.2.0'
 gem 'cssbundling-rails', '~> 1.4', '>= 1.4.3'
-gem 'csv', '~> 3.3'
+gem 'csv', '~> 3.3', '>= 3.3.7'
 gem 'dartsass-rails', '~> 0.5.1'
 gem 'devise', '~>5.0.4'
-gem 'devise-i18n', '~>1.16.0'
+gem 'devise-i18n', '~>1.16.1'
 gem 'factory_bot_rails', '~> 6.5.1'
 gem 'faker', '~> 3.8.0'
 gem 'grover', '~> 2.0.1'
-gem 'http', '~> 6.0.4'
+gem 'http', '~> 6.0.5'
 gem 'jbuilder', '~> 2.15.1'
 gem 'jsbundling-rails', '~> 1.3', '>= 1.3.1'
-gem 'kaminari', '~> 1.2.2'
-gem 'mollie-api-ruby', '~> 4.19.0'
-gem 'net-imap', '~> 0.6.7'
+gem 'kaminari', '~> 1.3.3'
+gem 'mollie-api-ruby', '~> 4.19.1'
+gem 'net-imap', '~> 0.6.8'
 gem 'net-pop',  '~> 0.1.2'
-gem 'net-smtp', '~> 0.5.1'
-gem 'omniauth', '~> 2.2.0'
+gem 'net-smtp', '~> 0.5.2'
+gem 'omniauth', '~> 2.4.2'
 gem 'omniauth-identity', '~> 3.2', '>= 3.2.1'
-gem 'omniauth-oauth2', '~> 1.9.0'
+gem 'omniauth-oauth2', '~> 1.10.1'
 gem 'paper_trail', '~> 17.0.0'
 gem 'paranoia', '~> 3.1.0'
-gem 'pg', '~> 1.6.3'
-gem 'puma', '~> 8.1.3'
+gem 'pg', '~> 1.7.1'
+gem 'puma', '~> 8.1.4'
 gem 'pundit', '~> 2.5.2'
 gem 'rack-attack', '~> 6.8.0'
-gem 'rails', '~> 8.1.4'
-gem 'rails-i18n', '~> 8.0'
-gem 'redis', '~> 6.0'
+gem 'rails', '~> 8.1.4', '>= 8.1.4.1'
+gem 'rails-i18n', '~> 8.1', '>= 8.1.2'
+gem 'redis', '~> 6.1', '>= 6.1.1'
 gem 'rest-client', '~> 2.1.0'
 gem 'rqrcode', '~> 3.2'
 gem 'sentry-rails', '~> 7.3'
 gem 'sentry-ruby', '~> 7.3'
 gem 'sentry-sidekiq', '~> 7.3'
-gem 'sidekiq', '~> 8.0.10'
+gem 'sidekiq', '~> 8.1.8'
 gem 'sidekiq-scheduler', '~> 6.0.2'
 gem 'simple_form', '~> 5.4.1'
 gem 'sprockets-rails', '~> 3.5', '>= 3.5.2'
@@ -48,28 +48,28 @@ gem 'validates_timeliness', '~> 8.0'
 group :development, :test do
   gem 'awesome_print', '~> 1.9.2'
   gem 'better_errors', '~> 2.10.1'
-  gem 'brakeman', '~> 8.0.6', require: false
-  gem 'bullet', '~> 8.2'
+  gem 'brakeman', '~> 8.1.1', require: false
+  gem 'bullet', '~> 8.3', '>= 8.3.1'
   gem 'colorize', '~> 1.1.0'
-  gem 'database_consistency', '~> 3.0.12'
+  gem 'database_consistency', '~> 3.1.3'
   gem 'dotenv-rails', '~> 3.2.0'
   gem 'guard-livereload', '~> 2.5.2'
   gem 'guard-rspec', '~> 4.7.3', require: false
   gem 'pry-byebug', '~> 3.12.0'
   gem 'pry-rails', '~> 0.3.11'
   gem 'rb-readline', '~> 0.5.5'
-  gem 'rspec-rails', '~> 8.0.4'
+  gem 'rspec-rails', '~> 8.1.0'
 end
 
 group :development do
   gem 'capistrano-sidekiq', '~> 3.2.0'
   gem 'foreman', '~> 0.90.0', require: false
-  gem 'listen', '~> 3.10.0'
+  gem 'listen', '~> 3.10.1'
   gem 'mina', '~> 1.2.5'
   gem 'spring', '~> 4.7.0', require: false
   gem 'spring-commands-rspec', '~> 1.0.4', require: false
   gem 'spring-watcher-listen', '~> 2.1.0', require: false
-  gem 'web-console', '~> 4.2.1'
+  gem 'web-console', '~> 4.3.0'
 end
 
 group :test do
@@ -77,9 +77,9 @@ group :test do
   gem 'rubocop', '~> 1.93.0', require: false
   gem 'rubocop-factory_bot', '~> 2.28.0', require: false
   gem 'rubocop-performance', '~> 1.27', require: false
-  gem 'rubocop-rails', '~> 2.37', require: false
-  gem 'rubocop-rspec', '~> 3.10', '>= 3.10.2', require: false
-  gem 'rubocop-rspec_rails', '~> 2.32', require: false
+  gem 'rubocop-rails', '~> 2.38', require: false
+  gem 'rubocop-rspec', '~> 3.11', require: false
+  gem 'rubocop-rspec_rails', '~> 2.33', require: false
   gem 'simplecov', '~> 1.3.2', require: false
   gem 'simplecov-lcov', '~> 0.9.0', require: false
   gem 'terminal-notifier-guard', '~> 1.7.0'
