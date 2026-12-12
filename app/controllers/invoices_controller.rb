@@ -1,4 +1,4 @@
-class InvoicesController < ApplicationController
+class InvoicesController < ApplicationController # rubocop:disable Metrics/ClassLength
   include ApplicationHelper
 
   before_action :authenticate_user!, except: %w[show pay]
@@ -50,7 +50,7 @@ class InvoicesController < ApplicationController
 
     authorize @invoice, :pay? unless token_based_access
 
-    if @invoice.paid?
+    if @invoice.settled?
       redirect_to invoice_path params[:id]
       return
     end
@@ -75,7 +75,44 @@ class InvoicesController < ApplicationController
     @invoice.update(status: 'sent')
 
     flash[:success] = "Factuur verzonden naar #{@invoice.user.name}"
+    redirect_to invoice_path(@invoice)
+  end
+
+  def mark_as_paid # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
+    @invoice = Invoice.find(params.expect(:id))
+    authorize @invoice
+
+    if @invoice.mark_as_paid!(current_user)
+      flash[:success] = "Factuur #{@invoice.human_id} gemarkeerd als betaald"
+    else
+      flash[:error] = 'Factuur is al betaald'
+    end
+    redirect_to invoice_path(@invoice)
+  rescue ActiveRecord::RecordInvalid => e
+    flash[:error] = e.record.errors.full_messages.join(', ')
+    redirect_to invoice_path(@invoice)
+  end
+
+  def destroy
+    @invoice = Invoice.find(params.expect(:id))
+    authorize @invoice
+
+    @invoice.destroy!
+    flash[:success] = "Factuur #{@invoice.human_id} verwijderd"
     redirect_to invoices_path
+  end
+
+  def book # rubocop:disable Metrics/AbcSize
+    @invoice = Invoice.find(params.expect(:id))
+    authorize @invoice
+
+    @invoice.booking_number = params.expect(invoice: [:booking_number])[:booking_number].to_s.strip
+    if @invoice.save(context: :booking)
+      flash[:success] = "Factuur #{@invoice.human_id} ingeboekt onder boeknummer #{@invoice.booking_number}"
+    else
+      flash[:error] = @invoice.errors.full_messages.join(', ')
+    end
+    redirect_to invoice_path(@invoice)
   end
 
   private

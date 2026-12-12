@@ -9,7 +9,7 @@ describe InvoicesController do
 
       expect { post :send_invoice, params: { id: invoice.id } }.to change { ActionMailer::Base.deliveries.size }.by(1)
       expect(invoice.reload.status).to eq 'sent'
-      expect(response).to redirect_to(invoices_path)
+      expect(response).to redirect_to(invoice_path(invoice))
     end
 
     it 'is forbidden for a normal user' do
