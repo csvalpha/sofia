@@ -32,6 +32,9 @@
             <th scope="col">Naam</th>
             <th scope="col">Mailadres</th>
             <th scope="col">Status</th>
+            <% if policy(Invoice).send_invoice? %>
+              <th scope="col">Verstuur</th>
+            <% end %>
             <% if policy(Invoice).download? %>
               <th scope="col">Download</th>
             <% end %>
@@ -68,6 +71,13 @@
               <td>
                 <%= t(invoice.status).humanize %>
               </td>
+              <% if policy(Invoice).send_invoice? %>
+                <td>
+                  <% if invoice.pending? %>
+                    <%= button_to 'Factuur versturen', send_invoice_invoice_path(invoice), method: :post, class: 'btn btn-primary' %>
+                  <% end %>
+                </td>
+              <% end %>
               <% if policy(Invoice).download? %>
                 <td>
                   <%= link_to 'Downloaden', invoice_path(invoice, format: :pdf), class: 'btn btn-primary', download: "Factuur-#{invoice.human_id}.pdf" %>

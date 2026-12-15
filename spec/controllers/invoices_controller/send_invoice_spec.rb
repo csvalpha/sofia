@@ -12,6 +12,14 @@ describe InvoicesController do
       expect(response).to redirect_to(invoice_path(invoice))
     end
 
+    it 'redirects back to the invoice list when sent from there' do
+      sign_in create(:user, :treasurer)
+      request.env['HTTP_REFERER'] = invoices_url
+      post :send_invoice, params: { id: invoice.id }
+
+      expect(response).to redirect_to(invoices_url)
+    end
+
     it 'is forbidden for a normal user' do
       sign_in create(:user)
       post :send_invoice, params: { id: invoice.id }

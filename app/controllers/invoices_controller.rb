@@ -75,7 +75,7 @@ class InvoicesController < ApplicationController # rubocop:disable Metrics/Class
     @invoice.update(status: 'sent')
 
     flash[:success] = "Factuur verzonden naar #{@invoice.user.name}"
-    redirect_to invoice_path(@invoice)
+    redirect_back_or_to invoice_path(@invoice)
   end
 
   def mark_as_paid # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
