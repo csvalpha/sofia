@@ -4,10 +4,15 @@
   "dependencyDashboard": true,
   "lockFileMaintenance": {
     "enabled": true,
-    "schedule": ["before 6am on the first day of the month"],
+    "schedule": ["before 4am on monday"],
     "commitMessageAction": "Refresh yarn.lock (incl. caniuse-lite and baseline-browser-mapping)"
   },
   "packageRules": [
+    {
+      "description": "Yarn 4 refuses npm versions younger than 1 day (npmMinimalAgeGate), so a PR with a fresher version fails `yarn install --immutable` in CI",
+      "matchDatasources": ["npm"],
+      "minimumReleaseAge": "1 day"
+    },
     {
       "matchManagers": ["regex"],
       "matchPackageNames": ["@sentry/browser"],
