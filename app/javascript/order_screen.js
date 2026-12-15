@@ -9,6 +9,21 @@ import UserSelection from './components/orderscreen/UserSelection.vue';
 import ActivityOrders from './components/orderscreen/ActivityOrders.vue';
 import GridTile from './components/orderscreen/GridTile.vue';
 
+// After a failed SumUp payment the order screen opens with ?sumup_error=<order id>, which shows the
+// error modal. Once that order has been handled, drop the parameter so a reload does not show the
+// modal again.
+function clearSumupErrorParam() {
+  const url = new URL(window.location.href);
+  if (!url.searchParams.has('sumup_error')) return;
+
+  url.searchParams.delete('sumup_error');
+  window.history.replaceState(window.history.state, '', url);
+}
+
+// Set while the modal is hidden to delete its order: the parameter is then only cleared once the
+// delete succeeded, so a reload after a failed delete still offers the retry.
+let sumupErrorDeletePending = false;
+
 document.addEventListener('turbo:load', () => {
   const element = document.getElementById('order-screen');
   if (element != null) {
@@ -287,7 +302,8 @@ document.addEventListener('turbo:load', () => {
 
           api.delete(`/orders/${orderId}`).then(() => {
             this.sendFlash('Pin bestelling verwijderd.', '', 'success');
-            this.$refs.activityOrders.refresh();
+            clearSumupErrorParam();
+            this.$refs.activityOrders.ordersProvider();
           }, (response) => {
             this.handleXHRError(response);
           });
@@ -844,6 +860,7 @@ document.addEventListener('turbo:load', () => {
     mountVue(document.getElementById('sumup-error-order-modal'), {
       methods: {
         deleteOrder(orderId) {
+          sumupErrorDeletePending = true;
           bootstrap.Modal.getOrCreateInstance('#sumup-error-order-modal').hide();
 
           app.deleteOrder(orderId);
@@ -856,8 +873,14 @@ document.addEventListener('turbo:load', () => {
         },
       },
       mounted() {
-        if (document.getElementById('sumup-error-order-modal')) {
-          bootstrap.Modal.getOrCreateInstance('#sumup-error-order-modal').show();
+        const modal = document.getElementById('sumup-error-order-modal');
+        if (modal) {
+          // Dismissing the modal or retrying the payment also handles the failed order
+          modal.addEventListener('hidden.bs.modal', () => {
+            if (!sumupErrorDeletePending) clearSumupErrorParam();
+          }, { once: true });
+
+          bootstrap.Modal.getOrCreateInstance(modal).show();
         }
       },
       computed: {
