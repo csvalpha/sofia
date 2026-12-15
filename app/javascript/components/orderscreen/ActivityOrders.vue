@@ -108,7 +108,7 @@ export default {
         });
         this.orders = orders;
       }, () => {
-        this.orders = [];
+        // Keep the orders already shown: an empty list would claim there are no orders
       });
     },
 
