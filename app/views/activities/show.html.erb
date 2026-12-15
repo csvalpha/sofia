@@ -76,7 +76,7 @@
             Je kan bestellingen plaatsen in het streepscherm.
           </p>
           <div class="d-grid">
-            <%= link_to order_screen_activity_url(@activity), class: 'btn btn-primary' do %>
+            <%= link_to order_screen_activity_url(@activity), class: 'btn btn-primary', data: { turbo: false } do %>
               Naar het streepscherm
               <i class="fas fa-calculator ms-1"></i>
             <% end %>

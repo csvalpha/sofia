@@ -68,7 +68,7 @@
                 </h4>
                 <% @current_activities.each do |activity| %>
                   <div class="d-grid">
-                    <%= link_to order_screen_activity_url(activity), class: 'btn btn-primary' do %>
+                    <%= link_to order_screen_activity_url(activity), class: 'btn btn-primary', data: { turbo: false } do %>
                       <span>
                         <i class="fas fa-calculator me-1"></i>
                         <%= activity.title %>
