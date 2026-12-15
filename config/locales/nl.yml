@@ -27,6 +27,7 @@ nl:
   canceled: 'geanuleerd'
   expired: 'verlopen'
   sent: 'verstuurd'
+  booked: 'ingeboekt'
 
   views:
     pagination:
