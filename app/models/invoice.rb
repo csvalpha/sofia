@@ -39,17 +39,54 @@ class Invoice < ApplicationRecord
     paid? || booked?
   end
 
-  # Returns false when the invoice was already paid (also checked under a row lock to avoid double credit)
-  def deletable?
-    pending?
+  # An iDEAL checkout that has not completed yet; PaymentPollJob eventually moves it to a final status
+  def outstanding_payment?
+    payments.not_completed.exists?
   end
 
+  def deletable?
+    pending? && !outstanding_payment?
+  end
+
+  # Sends the invoice mail once. Returns false when the invoice is no longer pending.
+  def send_invoice!
+    with_lock do
+      next false unless pending?
+
+      InvoiceMailer.invoice_mail(self).deliver_now
+      update!(status: 'sent')
+    end
+  end
+
+  # Returns :already_paid or :payment_outstanding when the invoice cannot be marked as paid,
+  # otherwise credits the user and returns :paid. Checked under a row lock to avoid double credit.
   def mark_as_paid!(created_by)
     with_lock do
-      next false if settled?
+      next :already_paid if settled?
+      next :payment_outstanding if outstanding_payment?
 
-      CreditMutation.create!(user:, amount:, description: "Betaling factuur #{human_id}", created_by:)
+      credit!(amount, created_by)
       update!(status: 'paid')
+      :paid
+    end
+  end
+
+  # Called when an iDEAL payment for this invoice completes. The user always gets the money they paid,
+  # but a settled (or booked) invoice keeps its status.
+  def process_payment!(payment_amount)
+    with_lock do
+      credit!(payment_amount, user)
+      update!(status: 'paid') unless settled?
+    end
+  end
+
+  # Splits the credit into mutations of at most CreditMutation::MAX_AMOUNT each
+  def credit!(total, created_by)
+    remaining = total
+    while remaining.positive?
+      part = [remaining, CreditMutation::MAX_AMOUNT].min
+      CreditMutation.create!(user:, amount: part, description: "Betaling factuur #{human_id}", created_by:)
+      remaining -= part
     end
   end
 
@@ -65,9 +102,11 @@ class Invoice < ApplicationRecord
 
   def set_human_id
     year_prefix = Time.zone.now.year.to_s
-    # Based on the highest existing number (not the count), so deleting an invoice never causes duplicate numbers
-    last_human_id = Invoice.where('human_id LIKE ?', "#{year_prefix}%").maximum(:human_id)
-    invoice_number = last_human_id.to_s.delete_prefix(year_prefix).to_i + 1
+    # Based on the highest existing number (not the count, and compared as numbers rather than strings, so
+    # 10000 comes after 9999), including deleted invoices, so a number is never handed out twice
+    last_number = Invoice.with_deleted.where('human_id LIKE ?', "#{year_prefix}%").pluck(:human_id)
+                         .map { |human_id| human_id.delete_prefix(year_prefix).to_i }.max || 0
+    invoice_number = last_number + 1
 
     self.human_id = "#{year_prefix}#{invoice_number.to_s.rjust(4, '0')}"
   end

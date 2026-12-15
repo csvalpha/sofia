@@ -20,6 +20,15 @@ describe InvoicesController do
       expect(response).to redirect_to(invoices_url)
     end
 
+    it 'does not send an invoice again once it is no longer pending' do
+      invoice.update!(status: 'paid')
+      sign_in create(:user, :treasurer)
+
+      expect { post :send_invoice, params: { id: invoice.id } }.not_to(change { ActionMailer::Base.deliveries.size })
+      expect(invoice.reload.status).to eq 'paid'
+      expect(flash[:error]).to eq 'Factuur is al verstuurd'
+    end
+
     it 'is forbidden for a normal user' do
       sign_in create(:user)
       post :send_invoice, params: { id: invoice.id }

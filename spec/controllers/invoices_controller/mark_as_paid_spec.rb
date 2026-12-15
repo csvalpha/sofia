@@ -29,11 +29,18 @@ describe InvoicesController do
       expect(response).to redirect_to(invoice_path(invoice))
     end
 
-    it 'shows an error instead of crashing when the amount exceeds the credit mutation limit' do
+    it 'splits an amount above the credit mutation limit into several mutations' do
       create(:invoice_row, invoice:, amount: 1, price: 6000)
-      patch_count = -> { CreditMutation.count }
 
-      expect { post :mark_as_paid, params: { id: invoice.id } }.not_to change(patch_count, :call)
+      expect { post :mark_as_paid, params: { id: invoice.id } }.to change(CreditMutation, :count).by(2)
+      expect(CreditMutation.where(user: invoice.user).pluck(:amount)).to contain_exactly(5000, 1040)
+      expect(invoice.reload.status).to eq 'paid'
+    end
+
+    it 'does not change an invoice with an iDEAL payment still in progress' do
+      create(:payment, :invoice, invoice:, status: 'open')
+
+      expect { post :mark_as_paid, params: { id: invoice.id } }.not_to change(CreditMutation, :count)
       expect(invoice.reload.status).to eq 'pending'
       expect(flash[:error]).to be_present
     end

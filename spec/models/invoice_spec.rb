@@ -79,5 +79,15 @@ RSpec.describe Invoice do
       described_class.find_by(human_id: "#{Time.zone.now.year}0001").destroy
       expect(create(:invoice).human_id).to eq "#{Time.zone.now.year}0004"
     end
+
+    it 'does not reuse the number of a deleted invoice' do
+      described_class.find_by(human_id: "#{Time.zone.now.year}0003").destroy
+      expect(create(:invoice).human_id).to eq "#{Time.zone.now.year}0004"
+    end
+
+    it 'counts past 9999' do
+      create(:invoice).update_column(:human_id, "#{Time.zone.now.year}10000") # rubocop:disable Rails/SkipsModelValidations
+      expect(create(:invoice).human_id).to eq "#{Time.zone.now.year}10001"
+    end
   end
 end

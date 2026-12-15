@@ -33,4 +33,8 @@ class InvoicePolicy < ApplicationPolicy
       { rows_attributes: %i[name amount price] }
     ]
   end
+
+  def permitted_attributes_for_book
+    %i[booking_number]
+  end
 end
