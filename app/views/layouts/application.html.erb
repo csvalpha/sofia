@@ -14,20 +14,10 @@
     <%= yield(:head) %>
 
     <% if Rails.application.config.x.sentry_dsn %>
-      <script
-        src="https://browser.sentry-cdn.com/11.27.0/bundle.min.js"
-        integrity="sha384-KrF9AZd1AOOU7gmZ+4Q3bLJ2lYSeaaHjUq6PNpYpEVrEg6G2EvnZRWAJtoMeVpaO"
-        crossorigin="anonymous"
-      ></script>
-
-      <script>
-        Sentry.init({
-          dsn: '<%= Rails.application.config.x.sentry_dsn %>',
-          environment: '<%= Rails.env %>',
-          release: '<%= ENV['BUILD_HASH'] %>'
-        });
-        Sentry.setUser({ id: <%= current_user&.id.to_json %> });
-      </script>
+      <meta name="sentry-dsn" content="<%= Rails.application.config.x.sentry_dsn %>">
+      <meta name="sentry-environment" content="<%= Rails.env %>">
+      <meta name="sentry-release" content="<%= ENV['BUILD_HASH'] %>">
+      <meta name="sentry-user-id" content="<%= current_user&.id %>">
     <% end %>
 
   </head>

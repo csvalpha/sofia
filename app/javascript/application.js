@@ -1,3 +1,6 @@
+import { setupSentry } from './helpers/sentry';
+setupSentry();
+
 import { Turbo } from '@hotwired/turbo-rails';
 Turbo.start();
 

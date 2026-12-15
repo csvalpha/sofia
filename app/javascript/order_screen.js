@@ -253,9 +253,7 @@ document.addEventListener('turbo:load', () => {
             try {
               throw new Error(JSON.stringify(error.response.data));
             } catch(e) {
-              /* eslint-disable no-undef */
-              Sentry.captureException(e);
-              /* eslint-enable no-undef */
+              window.Sentry?.captureException(e);
             }
           } else if (error.status === 422) {
             this.sendFlash('Error bij het opslaan!', 'Probeer het opnieuw', 'warning');
