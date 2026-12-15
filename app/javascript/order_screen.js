@@ -287,7 +287,7 @@ document.addEventListener('turbo:load', () => {
 
           api.delete(`/orders/${orderId}`).then(() => {
             this.sendFlash('Pin bestelling verwijderd.', '', 'success');
-            this.$refs.activityOrders.refresh();
+            this.$refs.activityOrders.ordersProvider();
           }, (response) => {
             this.handleXHRError(response);
           });
@@ -856,8 +856,17 @@ document.addEventListener('turbo:load', () => {
         },
       },
       mounted() {
-        if (document.getElementById('sumup-error-order-modal')) {
-          bootstrap.Modal.getOrCreateInstance('#sumup-error-order-modal').show();
+        const modal = document.getElementById('sumup-error-order-modal');
+        if (modal) {
+          // Once the failed payment has been handled (or dismissed), drop sumup_error from the URL,
+          // so a reload does not show the modal again for the same order.
+          modal.addEventListener('hidden.bs.modal', () => {
+            const url = new URL(window.location.href);
+            url.searchParams.delete('sumup_error');
+            window.history.replaceState(window.history.state, '', url);
+          }, { once: true });
+
+          bootstrap.Modal.getOrCreateInstance(modal).show();
         }
       },
       computed: {
