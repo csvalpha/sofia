@@ -24,6 +24,9 @@ on:
           - demo
         default: 'staging'
 
+permissions:
+  contents: read
+
 concurrency:
   group: cd-${{ github.ref_name }}
 
@@ -111,6 +114,8 @@ jobs:
     runs-on: ubuntu-latest
     needs: metadata
     if: inputs.merge
+    permissions:
+      contents: write
     outputs:
       sha: ${{ steps.get_sha.outputs.sha }}
     steps:
@@ -162,6 +167,10 @@ jobs:
     name: Publish Image
     needs: [metadata, merge]
     if: fromJSON(needs.metadata.outputs.has_diff) || github.event.inputs.ignore_metadata_diff
+    permissions:
+      contents: read
+      packages: write
+      checks: write # Requested by the Update Check Run job of the called workflow
     uses: ./.github/workflows/publish-image.yml
     with:
       sha: ${{ needs.merge.outputs.sha }}
@@ -176,6 +185,9 @@ jobs:
       (github.ref_name == 'staging' || github.ref_name == 'master') && ((github.ref_name == 'master' &&
       inputs.merge && fromJSON(needs.metadata.outputs.has_diff) || github.event.inputs.ignore_metadata_diff && success()) ||
       ((!inputs.merge|| !fromJSON(needs.metadata.outputs.has_diff)) || github.event.inputs.ignore_metadata_diff && !cancelled()))
+    permissions:
+      contents: read
+      deployments: write
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
