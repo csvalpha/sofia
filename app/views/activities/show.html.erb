@@ -9,7 +9,7 @@
 <div id="activity" class="container footer-padding mt-4">
   <div class="row justify-content-between">
     <div class="col-sm-12 col-md-6 py-2">
-      <h1>
+      <h1 v-pre>
         <i class="fas fa-calendar-days me-2"></i> <%= @activity.title %>
       </h1>
       <% unless @activity.locked? %>
@@ -23,7 +23,7 @@
         <% end %>
       <% end %>
 
-      <table class="table table-sm">
+      <table class="table table-sm" v-pre>
         <tbody>
         <tr>
           <th scope="row">Starttijd</th>
@@ -66,7 +66,7 @@
           </div>
           <% if @activity.locked_by %>
             <div class="card-text">
-              <div class="alert alert-info">
+              <div class="alert alert-info" v-pre>
                 Deze activiteit is vergrendeld door <%= @activity.locked_by.name %>
               </div>
             </div>
@@ -131,7 +131,7 @@
             <div class="row justify-content-between">
               <% if @credit_mutations.empty? && @orders.empty? %>
                 <div class="table-responsive">
-                  <table class="table table-striped">
+                  <table class="table table-striped" v-pre>
                     <tbody>
                     <tr>
                       <td class="text-center" colspan="4">
@@ -147,7 +147,7 @@
                 </div>
               <% else %>
                 <div class="col-12 col-md-6">
-                  <table class="table table-sm">
+                  <table class="table table-sm" v-pre>
                     <thead>
                     <tr>
                       <th scope="col">Resultaat</th>
@@ -181,7 +181,7 @@
                   </table>
                 </div>
                 <div class="col-12 col-md-5">
-                  <table class="table table-sm">
+                  <table class="table table-sm" v-pre>
                     <thead>
                     <tr>
                       <th scope="col">Balans</th>
@@ -236,7 +236,7 @@
         <% if policy(Activity).credit_mutations? %>
           <div aria-labelledby="credit_mutations-tab" class="tab-pane" id="credit_mutations" role="tabpanel">
             <div class="table-responsive">
-              <table class="table table-striped">
+              <table class="table table-striped" v-pre>
                 <% if @credit_mutations.empty? %>
                   <tr>
                     <td class="text-center" colspan="4">
@@ -280,7 +280,7 @@
         <% if policy(Activity).orders? %>
           <div aria-labelledby="orders-tab" class="tab-pane" id="orders" role="tabpanel">
             <div class="table-responsive">
-              <table class="table table-striped">
+              <table class="table table-striped" v-pre>
                 <% if @orders.empty? %>
                   <tr>
                     <td class="text-center" colspan="4">
@@ -359,7 +359,7 @@
       <div class="row">
         <div class="col-sm-6">
           <div class="alert alert-danger">
-            <div>
+            <div v-pre>
               Let op: er is gestreept op één of meer handmatig aangemaakte gebruikers:<br>
               <% @activity.manually_added_users_with_orders.each do |user| %>
                 <%= link_to user.name, user %><br>
