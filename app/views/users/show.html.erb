@@ -14,12 +14,12 @@
   <div class="row justify-content-between">
     <div class="col-sm-12 col-md-6 py-2">
 
-      <h1>
+      <h1 v-pre>
         <i class="fas fa-user me-2"></i>
         <%= @user.name %>
 
       </h1>
-      <table class="table table-sm">
+      <table class="table table-sm" v-pre>
         <tbody>
         <% if @user.birthday %>
           <tr>
@@ -159,13 +159,13 @@
                 <% end %>
               </p>
               <% if @user.roles_users.any? %>
-                <ul class="mb-1">
+                <ul class="mb-1" v-pre>
                   <% @user.roles_users.each do |role| %>
                     <li><%= role.name %>
                     </li>
                   <% end %></ul>
               <% else %>
-                <p><%= t('users.show.no_roles', name: @user.name) %>
+                <p v-pre><%= t('users.show.no_roles', name: @user.name) %>
 
                 </p>
               <% end %></div>
@@ -199,7 +199,7 @@
           </div>
           <div aria-labelledby="creditMutations-tab" class="tab-pane" id="creditMutations" role="tabpanel">
             <div class="table-responsive">
-              <table class="table">
+              <table class="table" v-pre>
                 <thead>
                 <tr>
                   <th scope="col"> #</th>

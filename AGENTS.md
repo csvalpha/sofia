@@ -41,6 +41,7 @@ Factories: `spec/factories/*.rb` use FactoryBot + Faker
 Vue 3 (Options API) bundled by webpack + vue-loader 17; entry points are the top-level `app/javascript/*.js` files
 Templates mostly live in the ERB views (in-DOM templates compiled in the browser), components in `app/javascript/components/*.vue`
 Mount with `mountVue(element, options)` from `app/javascript/helpers/mountVue.js` inside a `turbo:load` listener, never `createApp` directly: it unmounts before Turbo caches the page and restores the template
+Text that ERB prints inside a mounted element is compiled as a Vue template too: put `v-pre` on the surrounding element for names, titles and other entered text, and don't use `v-html`
 Components declare `emits`; custom `v-model` uses `modelValue` / `update:modelValue`
 Lint: `yarn lint` (eslint-plugin-vue `flat/essential`), `yarn lint:styles`
 

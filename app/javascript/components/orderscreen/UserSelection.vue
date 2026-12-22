@@ -88,7 +88,12 @@
                onerror="this.src = '/images/avatar_thumb_default.png';">
         </div>
 
-        <h4 class="user-details-suggestions-user-name col-8 m-0" v-html="highlightedName(user.name, userQuery)" />
+        <h4 class="user-details-suggestions-user-name col-8 m-0">
+          <template v-for="(part, partIndex) in highlightedName(user.name, userQuery)" :key="partIndex">
+            <strong v-if="part.highlight" class="highlight">{{ part.text }}</strong>
+            <template v-else>{{ part.text }}</template>
+          </template>
+        </h4>
       </div>
     </div>
   </div>
@@ -134,21 +139,9 @@ export default {
   emits: ['updateUser', 'selectCash', 'selectPin'],
 
   methods: {
+    // Splits the name into parts, so the parts that match the query can be highlighted
     highlightedName(name, query) {
-      if (query === '') {
-        return name;
-      }
-
-      let result = '';
-      parse(name, match(name, query)).map((string) => {
-        if(string.highlight) {
-          result += `<strong class="highlight">${string.text}</strong>`;
-        } else {
-          result += string.text;
-        }
-      });
-
-      return result;
+      return parse(name, query === '' ? [] : match(name, query));
     },
 
     doubleToCurrency(price) {

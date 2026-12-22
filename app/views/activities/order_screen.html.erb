@@ -29,7 +29,7 @@
         </span>
       </li>
       <li class="header-nav-item">
-        <span class="me-3">
+        <span class="me-3" v-pre>
           <%= @activity.title %>
         </span>
         <small class="fw-light d-inline-block">
@@ -198,7 +198,7 @@
   </div>
 
     <em class="no-items" v-if="!visibleProducts.length && !sortedFolders.length">
-      <span>
+      <span v-pre>
         Nog geen producten beschikbaar in de prijslijst  <%= @activity.price_list.name %> .
         Klik <%= link_to 'hier', price_lists_path %> om prijzen aan te maken.
       </span>
