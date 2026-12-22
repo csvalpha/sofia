@@ -12,6 +12,11 @@
       "description": "Yarn 4 refuses npm versions younger than 1 day (npmMinimalAgeGate), so a PR with a fresher version fails `yarn install --immutable` in CI",
       "matchDatasources": ["npm"],
       "minimumReleaseAge": "1 day"
+    },
+    {
+      "description": "Wait until a gem release is 1 day old before proposing it, to lower the risk of pulling in a broken or malicious release",
+      "matchDatasources": ["rubygems"],
+      "minimumReleaseAge": "1 day"
     }
   ],
   "html": {
