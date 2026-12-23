@@ -2,6 +2,37 @@
 <% show_flux_image = Rails.application.config.x.company_name == "Stichting Sociëteit Flux" %>
 
 <div id="activity" class="container footer-padding">
+  <% if @show_extras && policy(@invoice).send_invoice? %>
+    <div class="card mb-3 d-print-none">
+      <div class="card-body">
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <%= link_to 'Terug naar facturen', invoices_path, class: 'btn btn-outline-secondary' %>
+          <span class="me-auto"><b>Status:</b> <%= t(@invoice.status).humanize %><% if @invoice.booking_number.present? %> (boeknummer <%= @invoice.booking_number %>)<% end %></span>
+          <% if @invoice.pending? %>
+            <%= button_to 'Factuur versturen', send_invoice_invoice_path(@invoice), method: :post, class: 'btn btn-primary' %>
+          <% end %>
+          <% unless @invoice.settled? %>
+            <%= button_to 'Markeer als betaald', mark_as_paid_invoice_path(@invoice), method: :post, class: 'btn btn-secondary',
+                          form: { data: { turbo_confirm: "Factuur #{@invoice.human_id} als betaald markeren?" } } %>
+          <% end %>
+          <% if policy(@invoice).download? %>
+            <%= link_to 'Downloaden', invoice_path(@invoice, format: :pdf), class: 'btn btn-primary', download: "Factuur-#{@invoice.human_id}.pdf" %>
+          <% end %>
+          <% if policy(@invoice).destroy? %>
+            <%= button_to 'Verwijderen', invoice_path(@invoice), method: :delete, class: 'btn btn-danger',
+                          form: { data: { turbo_confirm: "Factuur #{@invoice.human_id} verwijderen?" } } %>
+          <% end %>
+        </div>
+        <% if @invoice.settled? %>
+          <%= form_with url: book_invoice_path(@invoice), scope: :invoice, method: :patch, class: 'd-flex gap-2 mt-3' do |f| %>
+            <%= f.text_field :booking_number, value: @invoice.booking_number, class: 'form-control', placeholder: 'Boeknummer', aria: { label: 'Boeknummer' } %>
+            <%= f.submit 'Inboeken', class: 'btn btn-primary' %>
+          <% end %>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+
   <div class="row justify-content-between">
     <% if show_flux_image %>
       <div class="col-sm-4">
@@ -54,7 +85,7 @@
             Status
           </th>
           <td class="text-end">
-            <% if @invoice.paid? %>
+            <% if @invoice.settled? %>
             Betaald
             <% else %>
             <span class="text-danger">Niet betaald</span>
@@ -65,7 +96,7 @@
         </tbody>
       </table>
 
-      <% if !@invoice.paid? && Rails.application.config.x.mollie_api_key.present? %>
+      <% if !@invoice.settled? && Rails.application.config.x.mollie_api_key.present? %>
         <%= link_to pay_invoice_url @invoice.token do %>
           <button class="col-sm-3 offset-sm-9 btn btn-primary">Betalen</button>
         <% end %>

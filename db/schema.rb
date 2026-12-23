@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_09_16_095221) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_02_000001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -66,6 +66,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_09_16_095221) do
     t.string "email_override"
     t.string "name_override"
     t.string "token"
+    t.string "booking_number"
     t.index ["activity_id"], name: "index_invoices_on_activity_id"
     t.index ["token"], name: "index_invoices_on_token", unique: true
     t.index ["user_id"], name: "index_invoices_on_user_id"

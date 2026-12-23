@@ -148,6 +148,22 @@ RSpec.describe Payment do
       end
     end
 
+    context 'when an invoice payment completes after the invoice was booked' do
+      let(:invoice_row) { create(:invoice_row, amount: 1, price: 22.00) }
+      let(:invoice) { create(:invoice, rows: [invoice_row], user:) }
+
+      subject(:payment) { create(:payment, user: nil, invoice:, amount: invoice.amount, status: 'open') }
+
+      before do
+        payment
+        invoice.update!(status: 'paid', booking_number: 'B1')
+        payment.update(status: 'paid')
+      end
+
+      it { expect(invoice.reload.status).to eq 'booked' }
+      it { expect(user.credit_mutations.last.amount).to eq 22.00 }
+    end
+
     context 'when not updating payment to paid' do
       subject(:payment) { create(:payment, user:, amount: 22.00, status: 'open') }
 

@@ -61,10 +61,7 @@ class Payment < ApplicationRecord
   end
 
   def process_invoice!
-    CreditMutation.create(user: invoice.user,
-                          amount:,
-                          description: "Betaling factuur #{invoice.human_id}", created_by: invoice.user)
-    invoice.update(status: 'paid')
+    invoice.process_payment!(amount)
 
     InvoiceMailer.invoice_paid(invoice).deliver_later
   end

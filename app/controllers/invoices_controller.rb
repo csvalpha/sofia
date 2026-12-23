@@ -1,4 +1,4 @@
-class InvoicesController < ApplicationController
+class InvoicesController < ApplicationController # rubocop:disable Metrics/ClassLength
   include ApplicationHelper
 
   before_action :authenticate_user!, except: %w[show pay]
@@ -50,13 +50,18 @@ class InvoicesController < ApplicationController
 
     authorize @invoice, :pay? unless token_based_access
 
-    if @invoice.paid?
+    # Locked so a treasurer cannot mark the invoice as paid or delete it while the checkout is being created
+    payment = @invoice.with_lock do
+      next if @invoice.settled?
+
+      Payment.create_with_mollie("Betaling factuur #{@invoice.human_id}",
+                                 invoice: @invoice, amount: @invoice.amount)
+    end
+
+    if payment.nil?
       redirect_to invoice_path params[:id]
       return
     end
-
-    payment = Payment.create_with_mollie("Betaling factuur #{@invoice.human_id}",
-                                         invoice: @invoice, amount: @invoice.amount)
 
     if payment.valid?
       checkout_url = payment.mollie_payment.checkout_url
@@ -71,11 +76,55 @@ class InvoicesController < ApplicationController
     @invoice = Invoice.find(params.expect(:id))
     authorize @invoice
 
-    InvoiceMailer.invoice_mail(@invoice).deliver_now
-    @invoice.update(status: 'sent')
+    if @invoice.send_invoice!
+      flash[:success] = "Factuur verzonden naar #{@invoice.user.name}"
+    else
+      flash[:error] = 'Factuur is al verstuurd'
+    end
+    redirect_back_or_to invoice_path(@invoice)
+  end
 
-    flash[:success] = "Factuur verzonden naar #{@invoice.user.name}"
+  def mark_as_paid # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
+    @invoice = Invoice.find(params.expect(:id))
+    authorize @invoice
+
+    case @invoice.mark_as_paid!(current_user)
+    when :paid
+      flash[:success] = "Factuur #{@invoice.human_id} gemarkeerd als betaald"
+    when :already_paid
+      flash[:error] = 'Factuur is al betaald'
+    when :payment_outstanding
+      flash[:error] = 'Er loopt nog een iDEAL-betaling voor deze factuur, probeer het later opnieuw'
+    end
+    redirect_to invoice_path(@invoice)
+  rescue ActiveRecord::RecordInvalid => e
+    flash[:error] = e.record.errors.full_messages.join(', ')
+    redirect_to invoice_path(@invoice)
+  end
+
+  def destroy
+    @invoice = Invoice.find(params.expect(:id))
+
+    # Lock before authorizing, so the invoice cannot be paid between the deletable? check and the delete
+    @invoice.with_lock do
+      authorize @invoice
+      @invoice.destroy!
+    end
+    flash[:success] = "Factuur #{@invoice.human_id} verwijderd"
     redirect_to invoices_path
+  end
+
+  def book # rubocop:disable Metrics/AbcSize
+    @invoice = Invoice.find(params.expect(:id))
+    authorize @invoice
+
+    @invoice.booking_number = params.expect(invoice: policy(@invoice).permitted_attributes_for_book)[:booking_number].to_s.strip
+    if @invoice.save(context: :booking)
+      flash[:success] = "Factuur #{@invoice.human_id} ingeboekt onder boeknummer #{@invoice.booking_number}"
+    else
+      flash[:error] = @invoice.errors.full_messages.join(', ')
+    end
+    redirect_to invoice_path(@invoice)
   end
 
   private
