@@ -37,7 +37,7 @@
     "vue-loader": "^17.4.2",
     "webfontloader": "^1.6.28",
     "webpack": "^5.114.1",
-    "webpack-cli": "^7.3.3"
+    "webpack-cli": "^8.0.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
