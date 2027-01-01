@@ -2,10 +2,10 @@ source 'https://rubygems.org'
 
 gem 'active_model_otp', '~> 2.3', '>= 2.3.4'
 gem 'bcrypt', '~> 3.1.22'
-gem 'bootsnap', '~> 1.27.0'
+gem 'bootsnap', '~> 1.27.2'
 gem 'browser', '~> 6.2.0'
 gem 'cssbundling-rails', '~> 1.4', '>= 1.4.3'
-gem 'csv', '~> 3.3', '>= 3.3.8'
+gem 'csv', '~> 3.4'
 gem 'dartsass-rails', '~> 0.5.1'
 gem 'devise', '~>5.0.4'
 gem 'devise-i18n', '~>1.16.1'
@@ -23,10 +23,10 @@ gem 'net-smtp', '~> 0.5.2'
 gem 'omniauth', '~> 2.4.3'
 gem 'omniauth-identity', '~> 3.2', '>= 3.2.1'
 gem 'omniauth-oauth2', '~> 1.10.2'
-gem 'paper_trail', '~> 17.0.1'
+gem 'paper_trail', '~> 17.1.0'
 gem 'paranoia', '~> 3.1.0'
 gem 'pg', '~> 1.7.1'
-gem 'puma', '~> 8.2.0'
+gem 'puma', '~> 8.2.1'
 gem 'pundit', '~> 2.5.2'
 gem 'rack-attack', '~> 6.8.0'
 gem 'rails', '~> 8.1.4', '>= 8.1.4.1'
@@ -51,14 +51,14 @@ group :development, :test do
   gem 'brakeman', '~> 8.1.1', require: false
   gem 'bullet', '~> 8.3', '>= 8.3.1'
   gem 'colorize', '~> 1.1.0'
-  gem 'database_consistency', '~> 3.1.4'
+  gem 'database_consistency', '~> 3.1.5'
   gem 'dotenv-rails', '~> 3.2.0'
   gem 'guard-livereload', '~> 2.5.2'
   gem 'guard-rspec', '~> 4.7.3', require: false
   gem 'pry-byebug', '~> 3.12.0'
   gem 'pry-rails', '~> 0.3.11'
   gem 'rb-readline', '~> 0.5.5'
-  gem 'rspec-rails', '~> 8.1.0'
+  gem 'rspec-rails', '~> 8.1.2'
 end
 
 group :development do
@@ -78,9 +78,9 @@ group :test do
   gem 'rubocop-factory_bot', '~> 2.28.0', require: false
   gem 'rubocop-performance', '~> 1.27', require: false
   gem 'rubocop-rails', '~> 2.38', require: false
-  gem 'rubocop-rspec', '~> 3.11', require: false
+  gem 'rubocop-rspec', '~> 3.12', require: false
   gem 'rubocop-rspec_rails', '~> 2.34', require: false
-  gem 'simplecov', '~> 1.3.3', require: false
+  gem 'simplecov', '~> 1.4.0', require: false
   gem 'simplecov-lcov', '~> 0.9.0', require: false
   gem 'terminal-notifier-guard', '~> 1.7.0'
   gem 'timecop', '~> 0.9.12'
